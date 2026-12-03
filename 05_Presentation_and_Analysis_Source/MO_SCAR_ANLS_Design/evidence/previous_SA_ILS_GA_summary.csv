@@ -1,0 +1,10 @@
+instance,algorithm,nominal_budget,n,training_mean,training_sample_sd,test_mean,test_sample_sd,comparison_status
+small,SA,20000,30,0.3417151909084754,0.0003139774644053204,0.34539368183515606,0.0005888904002804699,Historical results; SA/ILS attempt counters differ from full objective-call accounting
+small,ILS,20000,30,0.34154072461390483,0.0005135740163289325,0.3457172777808354,0.0008215412719264806,Historical results; SA/ILS attempt counters differ from full objective-call accounting
+small,GA,20000,30,0.3423429215057252,0.0007345107783689461,0.34612286669520737,0.0010097426777793067,Historical results; SA/ILS attempt counters differ from full objective-call accounting
+medium,SA,20000,30,0.36688032830421125,2.8647009079645647e-05,0.3636263598136887,0.00030221746195884625,Historical results; SA/ILS attempt counters differ from full objective-call accounting
+medium,ILS,20000,30,0.3668365152848447,4.731871182034108e-05,0.363155919021558,0.00044032368734876764,Historical results; SA/ILS attempt counters differ from full objective-call accounting
+medium,GA,20000,30,0.3669025256258156,0.000141780874348996,0.3635814552822633,0.000777237708935981,Historical results; SA/ILS attempt counters differ from full objective-call accounting
+large,SA,20000,30,0.36241397767932004,0.00023307714055504565,0.3611539151377345,0.0004902797587066106,Historical results; SA/ILS attempt counters differ from full objective-call accounting
+large,ILS,20000,30,0.3627342923605173,0.00025989959431056437,0.36146076204210326,0.0006342587554736598,Historical results; SA/ILS attempt counters differ from full objective-call accounting
+large,GA,20000,30,0.363480283576091,0.00042928798959862704,0.3619559500740312,0.0006524678373670905,Historical results; SA/ILS attempt counters differ from full objective-call accounting

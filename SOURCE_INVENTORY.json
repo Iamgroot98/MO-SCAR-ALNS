@@ -1,0 +1,1802 @@
+{
+  "scope": "All available previous UOWSN scheduling project packages, with historical variants retained",
+  "packages": [
+    {
+      "folder": "01_SA_ILS_GA_Notebook",
+      "original_archive": "UOWSN_VSCode_Notebook_Complete.zip",
+      "library_file_id": "libfile_9a4e282eea1c8191912f288aa4678b13",
+      "archive_sha256": "8e46d440d519f2d24df9eff09fd6cac547080d47e7670d2eefedd04b456bd25e",
+      "retained_files": 6
+    },
+    {
+      "folder": "02_ACO_Complete_Source",
+      "original_archive": "202520270_Complete_Source_ACO.zip",
+      "library_file_id": "libfile_940a7a6602308191b2520a5458502032",
+      "archive_sha256": "c96539eddd9cb65ba1d1ffd01186352fae4745ee1eddb881b92ea4a608aaab13",
+      "retained_files": 63
+    },
+    {
+      "folder": "03_Hybrid_Original",
+      "original_archive": "MO_SCAR_ANLS_v0_1_Complete.zip",
+      "library_file_id": "libfile_5a851aff1268819180a47ffabfa87331",
+      "archive_sha256": "76ac142a73e277ddaaf7c982b795382f20e09a8bfb99143b5fef29c9d0914e2b",
+      "retained_files": 31
+    },
+    {
+      "folder": "04_Matched_Diagnostics",
+      "original_archive": "MO_SCAR_Diagnostics_VSCode.zip",
+      "library_file_id": "libfile_9280098a5f648191af96fbc8810ccc9c",
+      "archive_sha256": "0e23008d4d81c4deb0e13b541c7d62868e5957388e2ea4337efe184921566d77",
+      "retained_files": 96
+    },
+    {
+      "folder": "05_Presentation_and_Analysis_Source",
+      "original_archive": "MO_SCAR_ANLS_Beamer_Source.zip",
+      "library_file_id": "libfile_98d57b93d680819194d2f934bc77cf79",
+      "archive_sha256": "4ac0096ee01a8ff7376b72c1f0ddbd243efa381e27293e0c27ca663181847a01",
+      "retained_files": 49
+    }
+  ],
+  "files": [
+    {
+      "path": "01_SA_ILS_GA_Notebook/UOWSN_VSCode/UOWSN_GA_SA_ILS_VSCode.ipynb",
+      "bytes": 54245,
+      "sha256": "1626293b629f05551b956e8c332498da0f1019644b52ce911a251d558c9c8116",
+      "source": "UOWSN_VSCode_Notebook_Complete.zip"
+    },
+    {
+      "path": "01_SA_ILS_GA_Notebook/UOWSN_VSCode/START_HERE.txt",
+      "bytes": 3161,
+      "sha256": "3230ca9ac11917f7614cf71d2386cf7c10e624d8b4b037533e239eb5ffe0d90b",
+      "source": "UOWSN_VSCode_Notebook_Complete.zip"
+    },
+    {
+      "path": "01_SA_ILS_GA_Notebook/UOWSN_VSCode/requirements.txt",
+      "bytes": 65,
+      "sha256": "eec461ee834d0b1abf4b434d8629bee18d3c225225f8807af8261991075ababf",
+      "source": "UOWSN_VSCode_Notebook_Complete.zip"
+    },
+    {
+      "path": "01_SA_ILS_GA_Notebook/UOWSN_VSCode/VALIDATION.txt",
+      "bytes": 673,
+      "sha256": "124e791404f2d095b05880fef5a5af3b115cd5df84b27be2a9508d31f59800a2",
+      "source": "UOWSN_VSCode_Notebook_Complete.zip"
+    },
+    {
+      "path": "01_SA_ILS_GA_Notebook/UOWSN_VSCode/reference_results/rerun_results.json",
+      "bytes": 10824142,
+      "sha256": "44dcae4033de89e6251b5fdc21f895352710aa5f7baa264ce96713216267e0be",
+      "source": "UOWSN_VSCode_Notebook_Complete.zip"
+    },
+    {
+      "path": "01_SA_ILS_GA_Notebook/UOWSN_VSCode/.vscode/extensions.json",
+      "bytes": 80,
+      "sha256": "d168208f073caf059a075be946d2da06bdf3a6da2ac0306a8dcff98c38085993",
+      "source": "UOWSN_VSCode_Notebook_Complete.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/202520270_Consolidated_Report_ACO.pdf",
+      "bytes": 786754,
+      "sha256": "0979d37558d1760d41a3d72b29557cc82573df6620b909dce53f887201910c2d",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/202520270_Consolidated_Report_ACO.tex",
+      "bytes": 93007,
+      "sha256": "57b8f278355750ee808717a03651cf68e97866a6e15eb583bece4a9e6c47af9c",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/ACO_UOWSN_VSCode.ipynb",
+      "bytes": 9797,
+      "sha256": "370d49fdc102b145dc00012cd381b2840f093dd9b7d71aac0029241d1994406e",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/IEEEtran.cls",
+      "bytes": 281957,
+      "sha256": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/PROVENANCE.txt",
+      "bytes": 641,
+      "sha256": "a6273b996b8dfc1eb0ec90133ce3b43cf18f069c4d86df6862211b6b47f5f56f",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/README_ACO.txt",
+      "bytes": 3948,
+      "sha256": "b0f2a07de7943cad5dbf010bd89e0f24e9559f9f898fcf02d1845c0779ad518a",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco.py",
+      "bytes": 5355,
+      "sha256": "e0408fa1e235b16a607725961f1342c41f53ba63bd3ca83593af7afe7bb72f55",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_comparison.tex",
+      "bytes": 1049,
+      "sha256": "b8ccc8032f7a149631837abf3de82f09bc97b2049eaa8fcf436d3b4376fff535",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_convergence_summary.csv",
+      "bytes": 957,
+      "sha256": "969f2a326283576f1e7ae70bb131e6887642512194d19c5bb80a1fda3f3f398e",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_descriptive.tex",
+      "bytes": 592,
+      "sha256": "8d54e8318a8e8711f094700bbeb566681f6bbe28a3fa770744ae8ee634d43e09",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_four_boxplots.pdf",
+      "bytes": 21605,
+      "sha256": "7cbb9ee3d70aec0a1581ad6e3414b9c8048fb2c002a26f4b808e7f3eba0c9e60",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_four_boxplots.png",
+      "bytes": 97946,
+      "sha256": "2ee8e61d34fe590e21d4992ca78815b9c33a44da992b8bf39a0ee626ad8c050d",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_four_convergence.pdf",
+      "bytes": 39168,
+      "sha256": "213649b40ecb16e218a63522e7e66cf564a5d25868275c209859013b71736057",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_four_convergence.png",
+      "bytes": 95865,
+      "sha256": "36e961f32f4970b9f73380518ecc7b011169d4b18afe9b178d47532c5d81d4b5",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_four_method_descriptive.csv",
+      "bytes": 3421,
+      "sha256": "6be025aa6f17ff5b6bb216bb8e57a3d4ba38bb7280b935bd5fcae229c81b1077",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_four_method_tests.csv",
+      "bytes": 5783,
+      "sha256": "388170ebea34bb7eb0775655e88c01d3121f18a502563208ad3a435b22057fe3",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_four_method_tests.json",
+      "bytes": 13910,
+      "sha256": "2a72ee16754703227f589e74c9fdc65aaeae21a188c56d51056e9211115da1c9",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_iteration_curves.pdf",
+      "bytes": 266303,
+      "sha256": "e5a8c824e8a46ac5e87487747f0cac0ad3e8f08d843340b58f487f6a99bb154d",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_iteration_curves.png",
+      "bytes": 123532,
+      "sha256": "968ac81f23fdd603c6f4dc1464e6d5049404904491910f88a71529c9f5bd9996",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_method.tex",
+      "bytes": 7365,
+      "sha256": "f7839ef1bb8400e40c3bcbaccece2a8f97b219dd60d95ebb99fed22d68fb8ea0",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_objectives.tex",
+      "bytes": 309,
+      "sha256": "ddfca5c1635a928eb2124f9a14fe5b977fdcef4e8addf49e03364f49b9f2cda2",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_omnibus.csv",
+      "bytes": 342,
+      "sha256": "366305c2cfc1e8531286d7d5ffd29d95082a0e469626d3fb945f0c8af6bbbd53",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_parameter_study.pdf",
+      "bytes": 15981,
+      "sha256": "5bc3fcd6f3ca91002cc7545b0928f46730ad90adb0bc5c40f216650bb1fa032e",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_parameter_study.png",
+      "bytes": 73225,
+      "sha256": "833c11e27b7726b204b847a51c62ccb87de00fee8c71f734cec68bf2897bd63e",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_pilot.json",
+      "bytes": 3854289,
+      "sha256": "e8185f6a829820703cc07a2d0eee4bf5295ff920cc810606e80ffa349047cdcd",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_pilot_summary.csv",
+      "bytes": 1391,
+      "sha256": "873463f9f2375b0992b7a5c2d015e3e0cf3deb21ec61bddfefc7e562701230a7",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_pilot_table.tex",
+      "bytes": 644,
+      "sha256": "800e52b5319d18816b5a46115347901926b94c49cf600a6037758b6f430a7c3e",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_results.json",
+      "bytes": 42336826,
+      "sha256": "58247af4bf86af1f74fc209e7414410105f327cedb1d49381380174117c3c9bf",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_results_section.tex",
+      "bytes": 8542,
+      "sha256": "145486abb21b7ae56fb258ed07d2368a8700930e4e8b63e91fcd03512dbe2f1b",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/aco_summary.json",
+      "bytes": 6348,
+      "sha256": "1d1c31fa3e64e3dbc60c7f8def92f906be1a27416167e4196d79162e2dbba3e5",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/analyze_aco.py",
+      "bytes": 8474,
+      "sha256": "e3cd696cbd52e56fda3452fe9aa531b6270788b9cbd3bf02a3ead5ac44b6529c",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/build_aco_report.py",
+      "bytes": 10123,
+      "sha256": "0c20ba458027ea2f9d52a52d6aa839993bdc094f7b7fb3dff690137911cf3308",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/build_ga_analysis.py",
+      "bytes": 6328,
+      "sha256": "d805fb93d89f49e4d4412d84db43393bce8429006115b9e661cc361397c59516",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/descriptive_statistics.csv",
+      "bytes": 2572,
+      "sha256": "6c07244d80ccd0d624025afb78238228095e6bc0ffe374ef788edcca44e9710e",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/experiment.py",
+      "bytes": 1812,
+      "sha256": "aa84913d9be94d9995faa935da9beba30df321072c1467ac15c013aa83dd25dd",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/ga.py",
+      "bytes": 3887,
+      "sha256": "2749fd994844bd6e5816286450e074f6ec8079e8cb7473ac90d73d338dea1027",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/ga_boxplots.pdf",
+      "bytes": 19397,
+      "sha256": "9815a80306fc59e16d75a42781cb68e809f4c23c2208d1ecf672f97f39494e2f",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/ga_boxplots.png",
+      "bytes": 76403,
+      "sha256": "3cb5d1264487889f25bf17045cfaf9d9bf5bbceb24ee5609180568a67bfed4ae",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/ga_convergence.pdf",
+      "bytes": 33573,
+      "sha256": "024734bafb0c18cd7cd32b33153abf2870e6f8d1f16b2eb04a46f2d7b5cc4a29",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/ga_convergence.png",
+      "bytes": 78174,
+      "sha256": "10878ed1b08e0b2f9065ef6ed721123b2188178b15d21aee98478d4ada1fed63",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/ga_desc_test.tex",
+      "bytes": 803,
+      "sha256": "9374f81158259e3ecb30267d261885cae6a8d4a4da25d0c7e933fe719be76de1",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/ga_desc_train.tex",
+      "bytes": 803,
+      "sha256": "577f4c75fc4aa33225713ec938a40dc0618086552821358ed916b17a7b17beab",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/ga_diversity.pdf",
+      "bytes": 46002,
+      "sha256": "7aca475a1bde59d9acedad829768660e8e9c666550c9c560469c11c2bc06e586",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/ga_diversity.png",
+      "bytes": 45573,
+      "sha256": "4ceda4645a85f8ccf47252f18093615f1ff199557e7ce08bc5bf18a3987183b4",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/ga_generations.pdf",
+      "bytes": 41547,
+      "sha256": "e6328743b92aac767650c97b16cf1db694abc4f6d39e815a45d061deab240c6f",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/ga_generations.png",
+      "bytes": 106435,
+      "sha256": "c58885775e443ec73796e632c02c2e7dbd026040de9531f169616d7df35e0f75",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/ga_objectives.tex",
+      "bytes": 661,
+      "sha256": "2999f7fa4e20f45207e4c65989682c18aa9dc70257cad69e47cd391dcbcb89b5",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/ga_stats.tex",
+      "bytes": 774,
+      "sha256": "3aface252adc2e4fd81e9aea405d878489377db01d857e0563cf1581a0938921",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/ga_summary.json",
+      "bytes": 3823,
+      "sha256": "bcd155796ea66813d8f00886dcd11502985fba0bef73536c587f0c736609e266",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/make_aco_notebook.py",
+      "bytes": 7637,
+      "sha256": "8893b989c46e533281e2b49a7a23d2d9ee8ae984ab02214ef429af75f936f9a4",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/previous_consolidated.tex",
+      "bytes": 74410,
+      "sha256": "fad7320f7f6280a2176c2f40df5526561cca158c2284e980bc2074d618b3953e",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/requirements.txt",
+      "bytes": 65,
+      "sha256": "eec461ee834d0b1abf4b434d8629bee18d3c225225f8807af8261991075ababf",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/rerun_results.json",
+      "bytes": 10824142,
+      "sha256": "44dcae4033de89e6251b5fdc21f895352710aa5f7baa264ce96713216267e0be",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/results.json",
+      "bytes": 417105,
+      "sha256": "c26100a1bd94fef91b52a80889a6eb8bc7de264cd950cc8b9f97819e0f52e246",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/run_aco_experiments.py",
+      "bytes": 3392,
+      "sha256": "349c084d2240ab9626ed4b0a0a24a21147f17e7a9249735c7678bbae4c9e64d7",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/statistical_tests.csv",
+      "bytes": 2410,
+      "sha256": "d3f04e59d2c56aca35efdfa8212ea913e2aebbf69956b7a6ace335cb2e96aa76",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/statistical_tests.json",
+      "bytes": 5141,
+      "sha256": "a89f7f7bb6339172614ec51ef2f98bdda1bafad90f6d13c3e6edd954f0d426ba",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/uowsn.py",
+      "bytes": 13627,
+      "sha256": "84c6879e05ca01b20c7d27509fce0cb139e8f954e30a5a22c0f72b28c3cc0554",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/validate.py",
+      "bytes": 1424,
+      "sha256": "c4d0b40ffe482972fa1625c96dd919a409d391ae18826bc287add50fa2cc25f1",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/validate_aco.py",
+      "bytes": 2106,
+      "sha256": "8226c42e37c0f688e7b26f0b1a95e6dbe4b21526aef67e6760ba94c5342705e2",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/validation.log",
+      "bytes": 87,
+      "sha256": "29209310f30357e1892c9cee4cb53a036687b6e7b913b8495777a32354715902",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/validation_aco.log",
+      "bytes": 304,
+      "sha256": "8769f13140540dd79f1f69330cc3d98bff3f46a344da25d505d8f3bf9a031a76",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "02_ACO_Complete_Source/validation_notebook.log",
+      "bytes": 7460,
+      "sha256": "55d16e14256779a8d8572f1bcb38d0cb47e9e0078f7ef4b19e271c10403cabea",
+      "source": "202520270_Complete_Source_ACO.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/IMPLEMENTATION_NOTES.md",
+      "bytes": 6800,
+      "sha256": "189546c741b8d0c348575de0ac0937948c4848b86adac809e93faf4d13c8d89f",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/MO_SCAR_ANLS_VSCode.ipynb",
+      "bytes": 12092,
+      "sha256": "33148b13233541e5a1b947df588aa5090a187d7d66651b86b69b4d5c7b6848be",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/PROVENANCE.json",
+      "bytes": 514,
+      "sha256": "b3dc584dd1e7377352b03ef4968b9fcf56ec5ab9b8670de37090c9403adcca2e",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/README.md",
+      "bytes": 11083,
+      "sha256": "765074a4c1a44ecb4df3c9850503d43b7866a82036b5278c729a3002746bb082",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/aco.py",
+      "bytes": 5355,
+      "sha256": "e0408fa1e235b16a607725961f1342c41f53ba63bd3ca83593af7afe7bb72f55",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/analyze_results.py",
+      "bytes": 6336,
+      "sha256": "ce32b8c19b2074da58605def95068a98e700850363e22aa4767e58695f71e429",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/initial_results.json",
+      "bytes": 2284759,
+      "sha256": "ecb4de2bb73f9fb6abc56cd1d29ef3beb90c7fca350c072e04e079500eda6fd2",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/make_notebook.py",
+      "bytes": 9681,
+      "sha256": "270742f8b7dc316a9b3da59ec3e7a0b8835da6adb99444ddceddab40ca956029",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/mo_scar_anls.py",
+      "bytes": 17961,
+      "sha256": "a1e51dd48e49a93cc45ddf65f6b2f684a67c91e21df095900667723bed71235d",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/outputs/INITIAL_RESULTS.txt",
+      "bytes": 1225,
+      "sha256": "3557da622cfb7f9297c501fece3168df2ecede40e2b70d9f771130b0d159b12c",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/outputs/development_summary.csv",
+      "bytes": 1452,
+      "sha256": "043b6339732ae80a059a52d10768ead564352915a8430a1497fcaac43fd58b46",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/outputs/exploratory_ablations.pdf",
+      "bytes": 17277,
+      "sha256": "0d6f8259413c3dc4646991ae4ce0b4d0292773a149450e022231b8160011ede7",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/outputs/exploratory_ablations.png",
+      "bytes": 74955,
+      "sha256": "73786b9e752c56c656b2316eff662de1b4ef0356e8822e73064678daf1ee0419",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/outputs/hypervolume_progress.pdf",
+      "bytes": 21769,
+      "sha256": "c09b880580f797b5e93cfa06c25860c689a193d872612a3d4ff687fa65603815",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/outputs/hypervolume_progress.png",
+      "bytes": 134274,
+      "sha256": "4e3cdde74545f855d61f446c53e3f7d6929105172b0efd4af85abaf7fe703fbc",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/outputs/operator_adaptation.pdf",
+      "bytes": 16302,
+      "sha256": "12dbeccff8f7d234b2d7009472936f3a8ab4e7b9226a19324794fdb4e3e12550",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/outputs/operator_adaptation.png",
+      "bytes": 68179,
+      "sha256": "8c4d1154b261efb88f1e4f2c7c859a3229d51adb262de701710080765c1a13b9",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/outputs/pareto_examples.pdf",
+      "bytes": 22856,
+      "sha256": "26dbee319a7b267e527e34d156ebc9d8a7c3242dfb65adacdceabde30bb646dd",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/outputs/pareto_examples.png",
+      "bytes": 123777,
+      "sha256": "451ee824b2a76c35df3b3fe234f782afc4c696b35e02482709ff48be8f22f7b6",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/outputs/run_summary.csv",
+      "bytes": 2445,
+      "sha256": "a801ca3c11547ef84eee034107828f7ee857e929053b0a4d9b3d594ad3913ecb",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/pareto.py",
+      "bytes": 2968,
+      "sha256": "95f15693c8c5fc7eca6b4dbb7c3656aec55a6fe5dc91cc38dfcb244e625b602c",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/requirements-tested.txt",
+      "bytes": 136,
+      "sha256": "33de5fcd4c2f20af26ee5d682e4b299fcd4dd058ff21f7633edd385511a3ba6d",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/requirements.txt",
+      "bytes": 65,
+      "sha256": "eec461ee834d0b1abf4b434d8629bee18d3c225225f8807af8261991075ababf",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/run_experiments.py",
+      "bytes": 4315,
+      "sha256": "65a25c9489dbcc1d1478852199cc4729e882d1b35b3cab565c77934751750cae",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/test_hybrid.py",
+      "bytes": 7305,
+      "sha256": "a373d230fdfe513710265c1bb7915e410fe0019c674b3928e69b2bc025876676",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/test_notebook_execution.py",
+      "bytes": 671,
+      "sha256": "54b500e6b54a213e43b7463a348ab957a175e0e994de941146b53716a6a2cdfa",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/uowsn.py",
+      "bytes": 13627,
+      "sha256": "84c6879e05ca01b20c7d27509fce0cb139e8f954e30a5a22c0f72b28c3cc0554",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/validate_saved_results.py",
+      "bytes": 2699,
+      "sha256": "b86bd515e29923f94cd99ac46efb41b3c06a6861c94c9f46b74d1d84800e580b",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/validation_notebook.log",
+      "bytes": 7107,
+      "sha256": "86b3c15ffa40eb9bcf55fba0d1cbbc0e91d79c39616a34fa3b1b8e92749a8319",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/validation_saved_results.log",
+      "bytes": 167,
+      "sha256": "e9761a8bc231db319d10a6b5adfc18dd2355f98cc48f3409483213714c4dcff8",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/validation_tests.log",
+      "bytes": 1267,
+      "sha256": "f0c7568b17dc5ccdeeb2c03d82ae500ee7404e65daed54d951e5ab6b560c9cab",
+      "source": "MO_SCAR_ANLS_v0_1_Complete.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/ENVIRONMENT.json",
+      "bytes": 776,
+      "sha256": "a1fd567c89f92c563b3516ef331ca13356217ae5470c5a69ba7131e517ee8b16",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/MO_SCAR_Diagnostics.ipynb",
+      "bytes": 676426,
+      "sha256": "c5382ec51c3a970d8bf4089f711135a5165ce50ad767935ac61cc0ed03ac2200",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/PILOT_FINDINGS.md",
+      "bytes": 4464,
+      "sha256": "c0497fe70f8927532b54ff9631562ed70f612e03c20abc3709fb05bd696a6a83",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/README.md",
+      "bytes": 6536,
+      "sha256": "2a6dc82a00a2be705110eed4306ceaf0d84a0dcc68879234646813464e67608d",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/aco.py",
+      "bytes": 5355,
+      "sha256": "e0408fa1e235b16a607725961f1342c41f53ba63bd3ca83593af7afe7bb72f55",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/analyze_diagnostics.py",
+      "bytes": 8435,
+      "sha256": "4112588b1785233a9c3beb14e663a0d25a3baed8bd0a4dd6142e7c4419475e81",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/diagnostics.py",
+      "bytes": 21796,
+      "sha256": "ac98b01a18b6e676a0c25e9400aac7292d0fe362d09dcf54eab445550a85518f",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/experiment_suite.py",
+      "bytes": 6313,
+      "sha256": "09ac5f85c52599406576604f4e2287eb790ab0fc1d73ff03a47b7de2447c2ff3",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/ga_operators.py",
+      "bytes": 3887,
+      "sha256": "2749fd994844bd6e5816286450e074f6ec8079e8cb7473ac90d73d338dea1027",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/cold_B2000_1f960775c3f1/INTERPRETATION.txt",
+      "bytes": 1266,
+      "sha256": "60c38c0ced33983ecad6f184d5cf11ad202464bdf7d9988fb47dda2ab11839ca",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/cold_B2000_1f960775c3f1/N20_I120_B2000_cold_convergence.png",
+      "bytes": 337648,
+      "sha256": "dc00c3af0ebd0b39d7096024612f29a18c1ae78ae536a955b09942979795c52d",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/cold_B2000_1f960775c3f1/N20_I120_B2000_cold_holdout.png",
+      "bytes": 100117,
+      "sha256": "8193be3fc11395e086552fb7bff92ea64030bf5c8f726b4a5b486544f1f40ab4",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/cold_B2000_1f960775c3f1/all/INTERPRETATION.txt",
+      "bytes": 1266,
+      "sha256": "60c38c0ced33983ecad6f184d5cf11ad202464bdf7d9988fb47dda2ab11839ca",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/cold_B2000_1f960775c3f1/all/N20_I120_B2000_cold_convergence.png",
+      "bytes": 337648,
+      "sha256": "dc00c3af0ebd0b39d7096024612f29a18c1ae78ae536a955b09942979795c52d",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/cold_B2000_1f960775c3f1/all/N20_I120_B2000_cold_holdout.png",
+      "bytes": 100117,
+      "sha256": "8193be3fc11395e086552fb7bff92ea64030bf5c8f726b4a5b486544f1f40ab4",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/cold_B2000_1f960775c3f1/all/descriptive_statistics.csv",
+      "bytes": 19106,
+      "sha256": "3c4c160518a93a78db7ce35e40dd0049ee56b7aeea5aab5cf37c50f903ee2e0f",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/cold_B2000_1f960775c3f1/all/paired_tests.csv",
+      "bytes": 669,
+      "sha256": "a2ad53f497f427c772871865612a68d7f256a36c23cccf8657351222f37ca68f",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/cold_B2000_1f960775c3f1/all/per_run.csv",
+      "bytes": 11008,
+      "sha256": "e1ee73d17829b0019aeb6742c21a39d6996632fcfc61290ce413f643b1cf345a",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/cold_B2000_1f960775c3f1/descriptive_statistics.csv",
+      "bytes": 19106,
+      "sha256": "3c4c160518a93a78db7ce35e40dd0049ee56b7aeea5aab5cf37c50f903ee2e0f",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/cold_B2000_1f960775c3f1/main/INTERPRETATION.txt",
+      "bytes": 1266,
+      "sha256": "60c38c0ced33983ecad6f184d5cf11ad202464bdf7d9988fb47dda2ab11839ca",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/cold_B2000_1f960775c3f1/main/N20_I120_B2000_cold_convergence.png",
+      "bytes": 235968,
+      "sha256": "d64a296fe8415201b4cb1c07e1456e53882557008a67d39b8fce5d93527f4d6f",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/cold_B2000_1f960775c3f1/main/N20_I120_B2000_cold_holdout.png",
+      "bytes": 63817,
+      "sha256": "01526ae2a7a50b5b72a76d51df2e19b6c3271f5a15a1fbbce5205415561b645f",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/cold_B2000_1f960775c3f1/main/descriptive_statistics.csv",
+      "bytes": 6506,
+      "sha256": "919b620869fcfcc137606eeb7be64ed0820b5cbb9c8dd930b17ba5c4d2d72ba1",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/cold_B2000_1f960775c3f1/main/paired_tests.csv",
+      "bytes": 669,
+      "sha256": "a2ad53f497f427c772871865612a68d7f256a36c23cccf8657351222f37ca68f",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/cold_B2000_1f960775c3f1/main/per_run.csv",
+      "bytes": 4086,
+      "sha256": "1da7d76080005c19c5d6c1732850021bb86835e7550f1fea4078dc30e4ad3334",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/cold_B2000_1f960775c3f1/paired_tests.csv",
+      "bytes": 669,
+      "sha256": "a2ad53f497f427c772871865612a68d7f256a36c23cccf8657351222f37ca68f",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/cold_B2000_1f960775c3f1/per_run.csv",
+      "bytes": 11008,
+      "sha256": "e1ee73d17829b0019aeb6742c21a39d6996632fcfc61290ce413f643b1cf345a",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/warm_B2000_ab30e179beea/INTERPRETATION.txt",
+      "bytes": 1266,
+      "sha256": "60c38c0ced33983ecad6f184d5cf11ad202464bdf7d9988fb47dda2ab11839ca",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/warm_B2000_ab30e179beea/N20_I120_B2000_warm_convergence.png",
+      "bytes": 145218,
+      "sha256": "8dfeab953c4cd24ae7015b9dca8b0cddbbb88055a31fe83770cf330b8340b045",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/warm_B2000_ab30e179beea/N20_I120_B2000_warm_holdout.png",
+      "bytes": 56146,
+      "sha256": "e62d117b993e4be8770c3f3a788dec5eeb68a59d5b3aca6cde149e150ed16207",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/warm_B2000_ab30e179beea/descriptive_statistics.csv",
+      "bytes": 5569,
+      "sha256": "0085b63ecc56a4f9b78e857b6fe925e679ba567657a284879b46a8252e79dacc",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/warm_B2000_ab30e179beea/main/INTERPRETATION.txt",
+      "bytes": 1266,
+      "sha256": "60c38c0ced33983ecad6f184d5cf11ad202464bdf7d9988fb47dda2ab11839ca",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/warm_B2000_ab30e179beea/main/N20_I120_B2000_warm_convergence.png",
+      "bytes": 145218,
+      "sha256": "8dfeab953c4cd24ae7015b9dca8b0cddbbb88055a31fe83770cf330b8340b045",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/warm_B2000_ab30e179beea/main/N20_I120_B2000_warm_holdout.png",
+      "bytes": 56146,
+      "sha256": "e62d117b993e4be8770c3f3a788dec5eeb68a59d5b3aca6cde149e150ed16207",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/warm_B2000_ab30e179beea/main/descriptive_statistics.csv",
+      "bytes": 5569,
+      "sha256": "0085b63ecc56a4f9b78e857b6fe925e679ba567657a284879b46a8252e79dacc",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/warm_B2000_ab30e179beea/main/paired_tests.csv",
+      "bytes": 630,
+      "sha256": "dce397f4b67f17335c0b154338723632b81a7a010103425e75e2b2c56dc22929",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/warm_B2000_ab30e179beea/main/per_run.csv",
+      "bytes": 4081,
+      "sha256": "8a0c1e6a0dcf0c295d3c74822208c24ed4d9760bdad9e6b620be38fc54dd9b34",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/warm_B2000_ab30e179beea/paired_tests.csv",
+      "bytes": 630,
+      "sha256": "dce397f4b67f17335c0b154338723632b81a7a010103425e75e2b2c56dc22929",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/analysis/warm_B2000_ab30e179beea/per_run.csv",
+      "bytes": 4081,
+      "sha256": "8a0c1e6a0dcf0c295d3c74822208c24ed4d9760bdad9e6b620be38fc54dd9b34",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_GA_s6000_B2000_821a06c2b896.json",
+      "bytes": 68395,
+      "sha256": "0811a24ec37f9f8cf10bd2d8f59f6432a93ad496289fa5f8e1fb205df972933e",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_GA_s6000_B2000_92e8fd1cf584.json",
+      "bytes": 68513,
+      "sha256": "e22ed7430c499ec23aa8c5f21073abc41399b2093e1a650b539d10e67fe60101",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_GA_s6001_B2000_20e99345d87b.json",
+      "bytes": 68390,
+      "sha256": "91513ba029c3f48d6f8aa415b0422bd3d68babc046c9a0d27794e0061882f9e8",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_GA_s6001_B2000_c53d99784e99.json",
+      "bytes": 68521,
+      "sha256": "283feebe65fc590ae24a20542b5209192e91ca102c3d2e4109325c3f2d13f352",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_GA_s6002_B2000_050cdd7d6860.json",
+      "bytes": 68518,
+      "sha256": "1de3cec0e367662ed32117a9e206d4ab5c3c03069e6d3a1e7ac3a6039e338359",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_GA_s6002_B2000_0fd1ea1c339c.json",
+      "bytes": 68389,
+      "sha256": "d47931875225f1a81c7ee81e1b71b607a08892eae774048ac36fb8ca54655368",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_ILS_s6000_B2000_5f23f7b723ff.json",
+      "bytes": 57611,
+      "sha256": "a5173205961bcf92909d0dc18a2b0bde6eec3feceaa42745e7e8e57f5508f914",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_ILS_s6000_B2000_769ef817780d.json",
+      "bytes": 62149,
+      "sha256": "e935fa9b53c135b6e55b3829827ca687a8a0791d1c258749c0afebe0f269fd36",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_ILS_s6001_B2000_0ef33d53b176.json",
+      "bytes": 63709,
+      "sha256": "14fd8c92f038d41e6d0ab20a0ad092c16ff5757133c0870daf816d91e39ff56d",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_ILS_s6001_B2000_368d5fe2540b.json",
+      "bytes": 59182,
+      "sha256": "116fb577b70d99aebcc3ceb14ee419985e6e5fee6aeed78e580887bf4c03febc",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_ILS_s6002_B2000_c6a0e06f8e47.json",
+      "bytes": 60742,
+      "sha256": "3b6ccb32c3356c84e6138d470209114343d51be8f0436899d5d2e1dc250c3ef5",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_ILS_s6002_B2000_c8b589a061ce.json",
+      "bytes": 63717,
+      "sha256": "172aefbb8ca9cf11019b5ef5f2e73acdedcdfd6bd7fba5fe4797142802d450ea",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_balanced_s6000_B2000_5c91c1306eb8.json",
+      "bytes": 59710,
+      "sha256": "0eb0e5c8af894a6506a4389bd20a90aa8708c26453f01815dd3825ba2179c16d",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_balanced_s6001_B2000_413c61a3fcff.json",
+      "bytes": 72459,
+      "sha256": "565872e23c2df6152ca637dd8f0d7ea6d908c4a97e33d13941cc6c80fcde0c06",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_balanced_s6002_B2000_5ea250be589a.json",
+      "bytes": 69316,
+      "sha256": "94afff0334c1dab45348be0d3998d9c357ca34371e15d5f77708956efdaa4876",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_low_floor_reward10_s6000_B2000_487101ee47e1.json",
+      "bytes": 69454,
+      "sha256": "487767f5c26b06a1d53d4ec92942d998fe0beee1bfd9093bff77016075cf38c4",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_low_floor_reward10_s6001_B2000_af83ceff1870.json",
+      "bytes": 72177,
+      "sha256": "04bb9ce94bb257099f1d36fc62d5be2b863bd65c22b8369b48ece393f683f234",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_low_floor_reward10_s6002_B2000_d86f10783025.json",
+      "bytes": 72209,
+      "sha256": "b4d1d641dfc5b38de2508d5fa8c14e2ca6e27104baa000c8ae4290bb3e042099",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_low_floor_s6000_B2000_8ed65417b749.json",
+      "bytes": 69431,
+      "sha256": "e7fc3a9beb49f159ed718feef6ec513892e90fa2899b97986c8b1910e935c600",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_low_floor_s6001_B2000_2a1e5e2db665.json",
+      "bytes": 72175,
+      "sha256": "a92bb8c04f3db92eb4b6f795cc633dab8a63c8649f165101c676c378772ea1f9",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_low_floor_s6002_B2000_adf3267b1632.json",
+      "bytes": 72478,
+      "sha256": "8cc911b2926eab3da8b5b703ccee108741c17dab5942e3f116b3b22bbdeb8292",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_no_exact_s6000_B2000_adabb4c2290c.json",
+      "bytes": 69507,
+      "sha256": "a17ab422ce0f2ff324da4486a773aca53ae68c3f7033928c64fa4861f95a7196",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_no_exact_s6001_B2000_80950de410d2.json",
+      "bytes": 69484,
+      "sha256": "6454a2c29e37f42d7342f69dcea85fff2bff878d86eeb1fa49c39ff47b9ffcf1",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_no_exact_s6002_B2000_7aabd96e6738.json",
+      "bytes": 66407,
+      "sha256": "913266a13d3a31177ceab5a40189987b577098bd959dfd34425d13f2c206935a",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_original_s6000_B2000_386494cef14f.json",
+      "bytes": 73307,
+      "sha256": "abafc24a998e5dbc4f084db2b6033a3a6032cfb972aedb71302cfde194fa69f9",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_original_s6000_B2000_8c63008f0b5e.json",
+      "bytes": 69427,
+      "sha256": "945879f03fd1d90e7dea6e8fec08e8ad759cf59543bc25a0fa649a953a25adcf",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_original_s6001_B2000_9c99a75be9ee.json",
+      "bytes": 72173,
+      "sha256": "2e17b6c9656e9968791696e3dd6a7bf2e838b2a43dc351aaf09fea8b2b8a8252",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_original_s6001_B2000_fe998458c9ed.json",
+      "bytes": 71329,
+      "sha256": "cf6e40466a38374654cb59ff61e2b0d6105536d1ca7c54ad449f3247226932fe",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_original_s6002_B2000_8598cbdc1837.json",
+      "bytes": 72606,
+      "sha256": "21c5d07148d733732694f56d6d94a50b231012b1d48588bbecda91a406f9febd",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_original_s6002_B2000_accddbe70642.json",
+      "bytes": 72472,
+      "sha256": "8d28b7f73b8363df72d9eb0066b3194ac4a573e78fc93619e50f9024b846cc3c",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_reward10_s6000_B2000_5b1d94911a76.json",
+      "bytes": 69424,
+      "sha256": "9de7d664f9d5de7869b75510b11fa0617a781a03be0635955c21338477112d69",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_reward10_s6001_B2000_0402a8861b2d.json",
+      "bytes": 72146,
+      "sha256": "b021b0cc7796c5bbdc377041445ba40ad7d80314a6981a0d56ef3fd59d5684e8",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_reward10_s6002_B2000_7dccbb0af143.json",
+      "bytes": 72179,
+      "sha256": "2ee023373007295ad1887669fb23d0c531a7e3c0551df6e9485ec8456375bcba",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_scalar_s6000_B2000_e5b09045fbe1.json",
+      "bytes": 72177,
+      "sha256": "9f8b097f8b566b25b69f20a9a99c46fb8211911b53cce7196213d0d4f5078772",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_scalar_s6001_B2000_3f12f822da35.json",
+      "bytes": 71208,
+      "sha256": "89fc916bf208355e64c3c54c36e928449fcc20a1148b71f5d61a319e22e970b9",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_scalar_s6002_B2000_23ad022bebdb.json",
+      "bytes": 72252,
+      "sha256": "4f487c242dd1e675aac6a2f48c22a9bf09cf8a82b7da4a9929bcff90465cfd3d",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_uniform_s6000_B2000_866bfbfc65fa.json",
+      "bytes": 69095,
+      "sha256": "3a82b4ee2f73fe2c74cffbba0d1bcd7653a593f49ba909db31e2f2a7eb1a8f77",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_uniform_s6001_B2000_60ae8d1bd74c.json",
+      "bytes": 71853,
+      "sha256": "b6d3aa0f6765bad5fd7d7e96471577d107446187ef988c58fa2d2b565350c973",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_MO_uniform_s6002_B2000_7433fe1acd6c.json",
+      "bytes": 72145,
+      "sha256": "ce706f9e7a17e6e2fd829c39bf88427746c7360da67b3cb557b04419da1a6022",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_SA_s6000_B2000_2e0f8d938970.json",
+      "bytes": 68392,
+      "sha256": "e9b818d4b63a57d708943468f2a517ee62f01774f65d185c7f740b8c1f9d0441",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_SA_s6000_B2000_b87ea8a13778.json",
+      "bytes": 66969,
+      "sha256": "1674c29ee16f1d16d76028e653aba42cc09a2b77c476e0c03b75361f3a18c2d4",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_SA_s6001_B2000_10bbd05d2ad0.json",
+      "bytes": 59052,
+      "sha256": "4a25d4efbaeab7956f637812188f6e2603f1fa09824c31ed2ac794626b021037",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_SA_s6001_B2000_b13855a62f98.json",
+      "bytes": 52926,
+      "sha256": "e78265c5a6a196f68889a40e3ac1fee0ff98a1365cb7c36e433e7a8566897055",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_SA_s6002_B2000_3e88c12000d2.json",
+      "bytes": 68393,
+      "sha256": "a16c77b911d89e14af8aead65a11f4b971d8de55f3b4fd6f7feb7e4dc58e6be5",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/jobs/N20_I120_SA_s6002_B2000_ca93610e5df6.json",
+      "bytes": 45136,
+      "sha256": "60a380ec06acc7e48dbcb0b5edcba5aa6cc9351a9086a91ba8b898b0b9dae16d",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/suites/cold_B2000_1f960775c3f1.json",
+      "bytes": 2395,
+      "sha256": "1c4030eccf6ba5f0da67b8455e5ca89743a9b79271d63020a770e52ab573ed2f",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/suites/warm_B2000_ab30e179beea.json",
+      "bytes": 1924,
+      "sha256": "f46ac718ff00425d33f5d141331beeb04d408d51d65a456e9edb85b7b330b98b",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/included_pilot/warm_sources/N20_I120_B2000.json",
+      "bytes": 533,
+      "sha256": "cded474388700f42760b5f1b63e39799cd61d54e761a04d1b4148a744d4e875e",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/notebook_validation.log",
+      "bytes": 268,
+      "sha256": "892e949d848a2e1d12976df9cca9d588901f1c984c101131645c834f125ec1d1",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/original_hybrid.py",
+      "bytes": 17961,
+      "sha256": "a1e51dd48e49a93cc45ddf65f6b2f684a67c91e21df095900667723bed71235d",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/pareto.py",
+      "bytes": 2968,
+      "sha256": "95f15693c8c5fc7eca6b4dbb7c3656aec55a6fe5dc91cc38dfcb244e625b602c",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/pilot.log",
+      "bytes": 4359,
+      "sha256": "893f3270adc382715f9ab9903c958b9ec915f13bd0ffe19d3bbc997f0c73996a",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/requirements-tested.txt",
+      "bytes": 111,
+      "sha256": "681972960df1c43e81315c42c9e1365217465a7932a25263c32fb417567e3f25",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/requirements.txt",
+      "bytes": 95,
+      "sha256": "149585abe68f639a844134372d158db98f29f4c8fc4b9c86a53c0c20c644425d",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/test_diagnostics.py",
+      "bytes": 4040,
+      "sha256": "4cdb0a2d646485943a444dd51975ee03c9b0a494037f8215dbb6b2a5ee8da5d5",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/test_results.log",
+      "bytes": 1338,
+      "sha256": "33ffdb1971b1f88c59681b0d807c52f1d5095f3af38ccb0b886c69722195705a",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "04_Matched_Diagnostics/MO_SCAR_Diagnostics/uowsn.py",
+      "bytes": 13627,
+      "sha256": "84c6879e05ca01b20c7d27509fce0cb139e8f954e30a5a22c0f72b28c3cc0554",
+      "source": "MO_SCAR_Diagnostics_VSCode.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/MO_SCAR_ANLS_Design.pdf",
+      "bytes": 178545,
+      "sha256": "7df34aabcb222790b35e430afd79cd58c5020ce8e8adffa3778057fcdb5cddce",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/MO_SCAR_ANLS_Design.tex",
+      "bytes": 16587,
+      "sha256": "a5ee6771b284939f4bccf4c76db6f289821af9ce6f1abb3b9ac6f9a9051d34f4",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/MO_SCAR_ANLS_Parameter_Appendix.pdf",
+      "bytes": 135558,
+      "sha256": "b98445d3966c0fda501a68dbb8dd5c70c1bce6d13537b247378917ff1f27bd50",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/MO_SCAR_ANLS_Parameter_Appendix.tex",
+      "bytes": 13619,
+      "sha256": "91dc0eaddfc6b8fb7a74615eb3b37dbb7f2bb34dacbf09636a923fb0964f8ba2",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/PROVENANCE.json",
+      "bytes": 3407,
+      "sha256": "2f0039d14a498348f7acf369f64f0428a359894adc68726663c6baefb1b73cae",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/Presenter_Notes.md",
+      "bytes": 8245,
+      "sha256": "62af08bd50c0566b51915d7d72edd47a7032f6b8cfbb491643ea15a08f37de7d",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/Presenter_Notes.pdf",
+      "bytes": 124223,
+      "sha256": "f5b97608ece1528ec8198d27a8c838eb890eecbd8a373bfdc55bc875548eecb8",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/Presenter_Notes.tex",
+      "bytes": 8778,
+      "sha256": "35bbd1cc54f0a54bb9830f5077f900705e1a75893f80ae21a1badc7023692b5c",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/README.md",
+      "bytes": 2538,
+      "sha256": "fe78d7b43595ef6c6fb4815d5ee2069ca490e9e25e10109924b81593683feb69",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/analysis/rebuild_figures.py",
+      "bytes": 5448,
+      "sha256": "4f0e664d1648cfcbcc4f2f8f07dd97bc4e81c761a07c02a188c1d27c24b295b3",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/analysis/rebuild_short_figures.py",
+      "bytes": 1569,
+      "sha256": "6b820092e754eb052adaddcb677b448b3ca788d1e79d7ef4403f47f5d37dfa1a",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/appendix_content.json",
+      "bytes": 13665,
+      "sha256": "786e41e28b24fd98c062156f1594b41f6adda1b6d1c447b7ca9a2ab144158624",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/assets/million_front.pdf",
+      "bytes": 28967,
+      "sha256": "0224c47ab581cc9d46f909999be9bc0a3db51733e8016a9f64915a5762d95321",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/assets/million_front.png",
+      "bytes": 127731,
+      "sha256": "c8b7bd73a05e1c199dbb041a0da55054c0d73179073976cc410767d815534007",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/assets/million_operators.pdf",
+      "bytes": 23746,
+      "sha256": "af29415fc4e0db1abcf49043ef1584fd7ad19ab1b78b2f0fab8e84f4811b5f2f",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/assets/million_operators.png",
+      "bytes": 85858,
+      "sha256": "6d34daf4dfec7dff927370fd4aed4843276861fd9761f748e8d11ebb994bf494",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/assets/million_progress.pdf",
+      "bytes": 27346,
+      "sha256": "4ce4d66256e4464cc9130dac1a140397a3467325a660a409b88ac72930f9bc47",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/assets/million_progress.png",
+      "bytes": 123263,
+      "sha256": "e00421c01f9f5f6da7baa3b1d9646affe3b8a5f3426a76141c63be47f4cfd29f",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/assets/million_tail.pdf",
+      "bytes": 26073,
+      "sha256": "b08a6d9594f48c39cb63976e6d2c20fea8b6677b88698e7a0c9f6977d91ba9aa",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/assets/million_tail.png",
+      "bytes": 105364,
+      "sha256": "43d3cc9dd65a27ebfefbb5c29e6dabfc6fcd2974904330d050b271b82fbc68c5",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/assets/run_100000_large_screenshot.png",
+      "bytes": 61360,
+      "sha256": "3b230e838ad0674d74a170fdac4bd7d39bfaa4391b513acf703243ef8330977c",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/assets/run_20000.png",
+      "bytes": 84870,
+      "sha256": "ce7d09117ed76923fe6d6c6fcadf7e8f93cfac12f99b01bbbafc5061e8f0bb36",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/assets/run_50000_screenshot.png",
+      "bytes": 57856,
+      "sha256": "82d332c28bc58f8e6b570553481cac595374b1d94dc6afeec035ca84ec888cd5",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/assets/short_convergence.pdf",
+      "bytes": 16639,
+      "sha256": "516bb6ee895bed17704cb1a3eb6ac41943c23622e9dc6e1ccbb2843e666d3451",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/assets/short_front.pdf",
+      "bytes": 19072,
+      "sha256": "49130c2bbb93dba5b7d0cd3c55e398838a3d38783286b0be75578b89f3173086",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/beamercolorthemeSimpleDarkBlue.sty",
+      "bytes": 1519,
+      "sha256": "8c3345003eaabc09564adc4dc596053a57e157a62b16d6d91efee7f3de34d1ab",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/beamerfontthemeSimpleDarkBlue.sty",
+      "bytes": 1415,
+      "sha256": "a4c340e327cb18dd0d9543a2292bb7c1f6eee522981276b2009ce0fa76b83d91",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/beamerinnerthemeSimpleDarkBlue.sty",
+      "bytes": 2393,
+      "sha256": "36137b95f17f8d32811fd3abd20d15add1da5d124ac186b1a2b8e61d200db82b",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/beamerthemeSimpleDarkBlue.sty",
+      "bytes": 643,
+      "sha256": "6231ea1949b91d52a11175ef8b2a2c9a383c99eb4201222774810e847c81087b",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/evidence/adaptation_floor_analysis.json",
+      "bytes": 228,
+      "sha256": "6b9f7a5390dad9206a61728a6f8a7a66b5877afb08cbc2619fef3d64a68810e6",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/evidence/best_schedule_verification.json",
+      "bytes": 611,
+      "sha256": "ab4ac0e486b272daf159428bd3a28a9c3cbd0a0fcc88acb6380aa8430957e833",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/evidence/detailed_slide_content.json",
+      "bytes": 58743,
+      "sha256": "4fd30e76c798388c124b3c61c42deab0c6ecfba13211f3a4dc37ecdb0cd3988c",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/evidence/development_summary.csv",
+      "bytes": 1452,
+      "sha256": "043b6339732ae80a059a52d10768ead564352915a8430a1497fcaac43fd58b46",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/evidence/earlier_executed_notebook_outputs.txt",
+      "bytes": 691,
+      "sha256": "cd6a8c79ed13e92ed0b7e60582d303810f44b050ee267989f9ddaa6eb3e6e62a",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/evidence/million_checkpoints.csv",
+      "bytes": 454,
+      "sha256": "8027caf8a870aef52c8f651f7cd27b6d206a643d19c079186168d21f383dbe5b",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/evidence/million_summary.json",
+      "bytes": 303,
+      "sha256": "d233543577bd003c57ea094c341db9dd03fdf0865f877136f24b856ce6b8a5e3",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/evidence/million_windows.csv",
+      "bytes": 369,
+      "sha256": "f6735210c57371cfa4b9d56afcbeb19a22d4e2175607ed037f4d5fd43fe2f5d9",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/evidence/notebook_small_6000_1000000.json",
+      "bytes": 9426562,
+      "sha256": "a01f56b2a5a8e3e033873c15b4c3ce3f194f4674f3e1942c76f6159e80f5dfec",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/evidence/parameter_register.csv",
+      "bytes": 37384,
+      "sha256": "4f40343b7c975f9ebf178ce284e74c80ba55fb8b7a5157bd5130579968698ea2",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/evidence/previous_SA_ILS_GA_summary.csv",
+      "bytes": 1819,
+      "sha256": "fca6486bac2d21c78f7c26db09c3c5fba6803b47ea0053abdb4f28e0d64a229a",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/evidence/previous_baseline_config.json",
+      "bytes": 304,
+      "sha256": "5bb5d0ace8010df0916371629d0bbcfd2911fc704987af35e13f8d0888f768ec",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/evidence/previous_baseline_final_scores.csv",
+      "bytes": 49011,
+      "sha256": "a8f70a2f251d0d2890448b047eaddf5593d7fc39305a2ca212a1caa0ce8724be",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/evidence/previous_comparison_scope.md",
+      "bytes": 2204,
+      "sha256": "4e0f6143b4d05a04097cf2b05f8c68afb6b56e5476e86cffa8d77e81429576e6",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/evidence/research_gap_sources.md",
+      "bytes": 1218,
+      "sha256": "49eea452f2ce276e5d4e4ab387f05e8584f684ebf76cc2a386757e4c16c3d74f",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/evidence/scenario_table.tex",
+      "bytes": 2301,
+      "sha256": "b172222105ee75b1c3be0cfbae223becf105007126a52fd8cc80f42ed744e45e",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/evidence/table_coverage_audit.json",
+      "bytes": 144,
+      "sha256": "ca1f1ff00692bb2c3229d5c1cac8a70b8d93bc25c420052d731171a2dd2b1ed9",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/evidence/training_50_scenarios_small.csv",
+      "bytes": 5299,
+      "sha256": "6a5d5aab5303571e58a352b395e4aa38fe4c57a097fa3ec035acd1422d534f47",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/evidence/training_50_scenarios_small.npz",
+      "bytes": 29082,
+      "sha256": "f68c354855637d38d80da81fcd9094e25cb4e5e4c55b673068956ca758f886f7",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "05_Presentation_and_Analysis_Source/MO_SCAR_ANLS_Design/slide_content.json",
+      "bytes": 16769,
+      "sha256": "3bd108fa0b8d3fc964bf4d9c35912ebc984952017fb88ed66e4638b1369efe36",
+      "source": "MO_SCAR_ANLS_Beamer_Source.zip"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/MO_SCAR_ANLS_VSCode(1).ipynb",
+      "bytes": 686118,
+      "sha256": "73c45701d3126c38b2f8c1b5d3a253c58ec546fd2f6005cccd7ed2d405acee29",
+      "source": "previous standalone/saved notebook: MO_SCAR_ANLS_VSCode(1).ipynb"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/ARCHIVED_Standalone_MO_SCAR_ANLS_VSCode.ipynb",
+      "bytes": 12092,
+      "sha256": "33148b13233541e5a1b947df588aa5090a187d7d66651b86b69b4d5c7b6848be",
+      "source": "previous standalone/saved notebook: MO_SCAR_ANLS_VSCode.ipynb"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/MO_SCAR_ANLS_convergence(1).ipynb",
+      "bytes": 687948,
+      "sha256": "13572a0b69a0f8154c216eeee79fc43bb80504426a1e9d1ae21b11dee0fe7cbb",
+      "source": "previous standalone/saved notebook: MO_SCAR_ANLS_convergence(1).ipynb"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/MO_SCAR_ANLS_convergence(2).ipynb",
+      "bytes": 689630,
+      "sha256": "37437561131466fd60e657f4e441e36994a7f8414c0246e5ff8f54c33fd416af",
+      "source": "previous standalone/saved notebook: MO_SCAR_ANLS_convergence(2).ipynb"
+    },
+    {
+      "path": "03_Hybrid_Original/MO_SCAR_ANLS_v0_1/MO_SCAR_ANLS_convergence.ipynb",
+      "bytes": 686114,
+      "sha256": "e0e8e97390b8b6f36f38d69f7490d760a77a87fd0f298a504aebbbc8486fd06a",
+      "source": "previous standalone/saved notebook: MO_SCAR_ANLS_convergence.ipynb"
+    },
+    {
+      "path": "01_SA_ILS_GA_Notebook/UOWSN_VSCode/UOWSN_GA_SA_ILS_VSCode_Saved_Run.ipynb",
+      "bytes": 654195,
+      "sha256": "43b361d563bc86dfe0faf2f6bb642ed5b94fc36da65da54a35568b5dc8644d71",
+      "source": "previous saved notebook: UOWSN_GA_SA_ILS_VSCode(1).ipynb"
+    },
+    {
+      "path": "01_SA_ILS_GA_Notebook/UOWSN_VSCode/extracted_modules/uowsn.py",
+      "bytes": 13626,
+      "sha256": "a484d12e68c241e3b4d265a5c30a0c26da7a47932c86d1370c0015a50de88bbe",
+      "source": "exact module body from notebook %%writefile cell"
+    },
+    {
+      "path": "01_SA_ILS_GA_Notebook/UOWSN_VSCode/extracted_modules/ga.py",
+      "bytes": 3886,
+      "sha256": "81a69b561c571176ee9b5b79d1d2b5234420e17b811141a57b373484c5618039",
+      "source": "exact module body from notebook %%writefile cell"
+    },
+    {
+      "path": "06_Simulator/README.md",
+      "bytes": 4675,
+      "sha256": "bc284431657545dd9dfa5f524c45511fc0295ed07947942fe66201b7756853de",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/SIMULATOR_VALIDATION.json",
+      "bytes": 472,
+      "sha256": "3dc104f4bba101dfce0112fab53610ae229347d3601e6bfcd458935cb5226316",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/UOWSN_Simulator.ipynb",
+      "bytes": 3719,
+      "sha256": "e53342c016b753a0410e47c0f0ee204c6bfaa15bc94b759f3ab28ca1a630e275",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/large/example_schedule.csv",
+      "bytes": 3766,
+      "sha256": "85ebd29313d5147458c9b08492cad2608eefd90925a64b765f0fd332adc62ea9",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/large/example_schedule.png",
+      "bytes": 38023,
+      "sha256": "986bfadf89c125f2cdc7227f3e5b28f4d27e75b214037159d1e6be1a69ed64d2",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/large/instance_scenarios.npz",
+      "bytes": 204936,
+      "sha256": "b75c19012fe3d22436764470220ddf47107dab0e5fc8e5c3453a84c78a20ae7d",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/large/links.csv",
+      "bytes": 4230,
+      "sha256": "c86ac16a35bc869a9df072c12715a0c6bce802e4f085c3943816be8122f860ce",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/large/network_topology.png",
+      "bytes": 146267,
+      "sha256": "061377245850a9ad4f9ae2473c1d75244bd73193a99e5126679b1f207cdac6de",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/large/nodes.csv",
+      "bytes": 2545,
+      "sha256": "5a71210250bd53dbadf1361aab156f52e6b1480ddf7d19a7799c5d893f875f5f",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/large/summary.json",
+      "bytes": 2177,
+      "sha256": "df2133f33eacee65035276713d77ce57781e6c96129e30dc424a9e84a5e26c8a",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/large/test_scenarios.csv",
+      "bytes": 3449,
+      "sha256": "3187591d1020eb14f8306ba8e4d39cbc508fa6fb253ea227e10547734e6da843",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/large/train_scenarios.csv",
+      "bytes": 1785,
+      "sha256": "261f6ea46a5f839bce33b81f199545a46c1724f4891ef8388186679d22dfcfd0",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/large/training_scenarios.png",
+      "bytes": 131400,
+      "sha256": "6328b8d4b6f3e037b5d8e715d18e898b893c8204d846ee60e4c20408f1df83cb",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/medium/example_schedule.csv",
+      "bytes": 2034,
+      "sha256": "68002b9dc71e3d4c89639a9f19cbfc620810d9b4ee6b30d54e65765cf2a57d54",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/medium/example_schedule.png",
+      "bytes": 38023,
+      "sha256": "dbe511893001780170dedb384a46468045f53d446b8f682b79bf0a504d7a82f8",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/medium/instance_scenarios.npz",
+      "bytes": 45399,
+      "sha256": "426b2b9f730376555d11e6585f940a2ce6f49dc13977f57c57453397d2ab4ef8",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/medium/links.csv",
+      "bytes": 2404,
+      "sha256": "c6b96c1a32c6a86e036bf32fd0fa97b947abde868db9df325e689b79c50c1053",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/medium/network_topology.png",
+      "bytes": 116390,
+      "sha256": "670a9f8c06d55e320112e3fe29b0146e1e09b4ce3023b07f9e7687863298ecb8",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/medium/nodes.csv",
+      "bytes": 1930,
+      "sha256": "c156ea20fd9d5889af69f6da8cb4a344d4fc68719443da8ca611dad065267008",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/medium/summary.json",
+      "bytes": 2174,
+      "sha256": "f73fca0dffd5dbbbfffd2e919ebdd62d1a2c2871786bdb0e3d772974c6ca4ce7",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/medium/test_scenarios.csv",
+      "bytes": 3069,
+      "sha256": "65aee05b10247d5f40a9fa3cae7cb4a99d1dd7a669153a88821eb50fdb7e269a",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/medium/train_scenarios.csv",
+      "bytes": 1611,
+      "sha256": "2487258fda2bb83a8b74e8bfe656f55f4d2452a33a539013a885af1f22b534a2",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/medium/training_scenarios.png",
+      "bytes": 142781,
+      "sha256": "27484221ebc897dddde2ac3d734a209c4bb1c8c8f880c3cc140ba4f62363a2bb",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/small/example_schedule.csv",
+      "bytes": 1122,
+      "sha256": "3a90609f361bd2a780f8dc35ac6c1d92acdf977817e7dddb36e33383ac4cfbda",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/small/example_schedule.png",
+      "bytes": 35918,
+      "sha256": "9a22d29a6fe69afb78866a2e48db3419e71e7771704d74c833e8e9f1ae9e1e76",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/small/instance_scenarios.npz",
+      "bytes": 19386,
+      "sha256": "0c9bab0700a628512771781e5a72ee91fe0febd886875add421e348a3dcac986",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/small/links.csv",
+      "bytes": 1213,
+      "sha256": "0f4ed0829a0f6325f3bb6ee38b13fa65dd760339134be470f0fd5e1dcc94da2d",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/small/network_topology.png",
+      "bytes": 78385,
+      "sha256": "f952d493e9707338b535da71b54c95667054f2287777a8bdd8b5265dcee868d9",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/small/nodes.csv",
+      "bytes": 1295,
+      "sha256": "c6bafd3eb10b0f747663c4c93f1e49895b2e0d03a8ec40052efa8f8374058efa",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/small/summary.json",
+      "bytes": 2173,
+      "sha256": "e0bb74261466982033aabf59ca932c6e45278cc0dfdac335ab5d0cb33993fc61",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/small/test_scenarios.csv",
+      "bytes": 3071,
+      "sha256": "90a9385e960a6cda98089bca645706a0f5aa3f2ab5a1114d790665354c27f800",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/small/train_scenarios.csv",
+      "bytes": 1502,
+      "sha256": "471088e7477e871d6b5a55cb10949fd39388f617e493625cad2cfd9ee862ee00",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/outputs/small/training_scenarios.png",
+      "bytes": 129544,
+      "sha256": "5bdf8ee0b118e0ca7fde966660de8fd432086d3bf5ef32b9ffe32cab8a7ede1e",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/requirements.txt",
+      "bytes": 41,
+      "sha256": "4f9e800a271b096f5aec781a01b510300eed137fa2e01fe12198d6d095307979",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/run_simulator.py",
+      "bytes": 6966,
+      "sha256": "11039c5958d8d302cba996ca9988d2a079d556c9730fa5a227e73091a5c8c8e2",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    },
+    {
+      "path": "06_Simulator/uowsn.py",
+      "bytes": 13627,
+      "sha256": "84c6879e05ca01b20c7d27509fce0cb139e8f954e30a5a22c0f72b28c3cc0554",
+      "source": "Simulator folder added using unchanged existing uowsn.py and new export runner"
+    }
+  ],
+  "packaging_validation": {
+    "python_modules": 36,
+    "notebooks": 11,
+    "notebook_code_cells": 89,
+    "source_files": 289,
+    "new_optimizer_runs": 0
+  },
+  "simulator_addition": {
+    "presets_checked": [
+      "small",
+      "medium",
+      "large"
+    ],
+    "exact_array_regeneration": true,
+    "example_feasibility": true,
+    "empty_schedule_objectives": [
+      1,
+      0,
+      0
+    ],
+    "model_sha256": "84c6879e05ca01b20c7d27509fce0cb139e8f954e30a5a22c0f72b28c3cc0554",
+    "model_byte_identical_to_existing_experiment_model": true,
+    "incremental_full_objective_agreement": true,
+    "notebook_code_cells_executed_sequentially": true,
+    "new_optimization_runs": 0
+  }
+}

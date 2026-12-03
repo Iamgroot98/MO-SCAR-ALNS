@@ -1,0 +1,18 @@
+MO_SCAR_ANLS_VSCode(1).ipynb
+SHA256 73c45701d3126c38b2f8c1b5d3a253c58ec546fd2f6005cccd7ed2d405acee29
+Search objective calls: 3000
+Retained archive: 40
+Hypervolume: 0.3637076853176912 -> 0.4221566956214208
+Best observed historical scalar: 0.373009840049083
+Exact restricted repairs: 19
+Elapsed search seconds (contextual): 8.404278999892995
+
+
+MO_SCAR_ANLS_convergence(2).ipynb
+SHA256 37437561131466fd60e657f4e441e36994a7f8414c0246e5ff8f54c33fd416af
+Search objective calls: 20000
+Retained archive: 40
+Hypervolume: 0.3637076853176912 -> 0.4745243123668348
+Best observed historical scalar: 0.35674453332401446
+Exact restricted repairs: 89
+Elapsed search seconds (contextual): 248.81855629989877

@@ -1,0 +1,12 @@
+{
+  "destroy": {
+    "all_floor_snapshots": 742,
+    "total_snapshots": 791,
+    "percent": 93.80530973451327
+  },
+  "repair": {
+    "all_floor_snapshots": 747,
+    "total_snapshots": 791,
+    "percent": 94.43742098609356
+  }
+}

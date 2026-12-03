@@ -1,0 +1,11 @@
+{
+  "budget": 1000000,
+  "elapsed_seconds": 106143.43573280005,
+  "initial_hv": 0.3637076853176912,
+  "final_hv": 0.5452554220281128,
+  "best_scalar": 0.3418201648534953,
+  "iterations": 15802,
+  "archive_size": 40,
+  "last_scalar_trace_improvement": 383600,
+  "last_hv_iteration_improvement": 999727
+}

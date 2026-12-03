@@ -1,0 +1,11 @@
+# Comparison with the previous SA, ILS and GA
+
+All methods use the identical model file, three synthetic instances and scalar F = 0.4 f1 + 0.3 f2 + 0.3 f3 (minimization). Model-file SHA256: 84c6879e05ca01b20c7d27509fce0cb139e8f954e30a5a22c0f72b28c3cc0554. The prior runner stores thirty final feasible schedules per algorithm and instance, at nominal budget 20000.
+
+SA counts attempted neighborhood iterations, including no-change attempts, while its initial objective call is outside this counter. ILS uses that SA counter in five local-search segments and has extra starting objective calls. GA counts forty initial population evaluations and each offspring evaluation. The hybrid counts its initial schedules, cores and feasible trial schedules. Thus equal nominal counters are not identical objective-call accounting. Different process-level runtime conditions also prevent clean wall-time comparisons.
+
+The separately executed hybrid twenty-thousand run is small, topology seed 120, search seed 6000. Its stored notebook output reports F=0.35674453332401446. The million hybrid run has F=0.3418201648534953 and independently recomputed test F=0.34743811755854137. Both are single runs, not thirty-run means. The million budget is fifty times the previous nominal budget. No significance test is valid for a claim based on these single hybrid runs versus baseline distributions.
+
+The primary comparison should use the same historical scalar on training and independent test scenarios, reporting means, sample SDs, medians and best-so-far curves. A new matched study needs a common evaluation counter including initialization and the same training/test samples, budget list, repeated seeds and runtime conditions. No matched study was run in this revision.
+
+For Pareto evaluation, the old scalar algorithms need a consistently specified multiweight experiment or the same passive nondominated observation archive over evaluated candidates. A union of thirty final baseline outputs must not be compared with one forty-point hybrid archive as if computation were equal. Published external multiobjective baselines remain useful future validation, but this revision uses the requested project baselines.

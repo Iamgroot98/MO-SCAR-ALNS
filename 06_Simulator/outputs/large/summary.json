@@ -1,0 +1,75 @@
+{
+  "instance": "large",
+  "nodes": 40,
+  "links": 152,
+  "slots": 10,
+  "training_scenarios": 50,
+  "test_scenarios": 100,
+  "topology_seed": 140,
+  "training_seed": 141,
+  "test_seed": 142,
+  "example_schedule_seed": 6000,
+  "theta": 0.2,
+  "cvar_alpha": 0.9,
+  "model_sha256": "84c6879e05ca01b20c7d27509fce0cb139e8f954e30a5a22c0f72b28c3cc0554",
+  "constants": {
+    "area_side_m": 300.0,
+    "slot_duration_s": 1.0,
+    "tx_energy_J": 10.0,
+    "rx_energy_J": 1.0,
+    "nominal_attenuation_per_m": 0.15,
+    "reference_range_m": 60.0,
+    "interference_range_m": 70.0,
+    "beam_half_angle_rad": 0.5235987755982988,
+    "floating_fraction": 0.2,
+    "drift_radius_m": 5.0,
+    "rate_ceiling_Mbps": 1.0,
+    "attenuation_log_sd": 0.25,
+    "pointing_sd_rad": 0.17453292519943295
+  },
+  "scenario_semantics": "Fixed scenarios during a search; each scenario is constant over slots.",
+  "model_scope": "Synthetic scenario generator and schedule evaluator, using inherited assumptions.",
+  "optimization_performed": false,
+  "example_schedule_metrics": {
+    "empty": {
+      "feasible": true,
+      "assignments": 0,
+      "training_objectives": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "test_objectives": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "training_F": 0.4,
+      "test_F": 0.4,
+      "training_weighted_delivered_Mb": 0.0,
+      "test_weighted_delivered_Mb": 0.0,
+      "training_mean_weighted_failed_attempt_loss": 0.0,
+      "test_mean_weighted_failed_attempt_loss": 0.0
+    },
+    "random_feasible": {
+      "feasible": true,
+      "assignments": 126,
+      "training_objectives": [
+        0.7318931400195574,
+        0.3165829145728643,
+        0.17216397959868357
+      ],
+      "test_objectives": [
+        0.7251229613267784,
+        0.3165829145728643,
+        0.14781846274432855
+      ],
+      "training_F": 0.4393813242592874,
+      "test_F": 0.42936959772586925,
+      "training_weighted_delivered_Mb": 219.15026678336488,
+      "test_weighted_delivered_Mb": 224.68420376208212,
+      "training_mean_weighted_failed_attempt_loss": 38.375276825296545,
+      "test_mean_weighted_failed_attempt_loss": 31.59118325036184
+    }
+  }
+}

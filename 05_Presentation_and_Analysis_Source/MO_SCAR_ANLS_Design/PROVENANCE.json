@@ -1,0 +1,49 @@
+{
+  "theme": "SimpleDarkBlue_Beamer_Theme.zip",
+  "theme_author": "Pin-Yen Huang",
+  "presentation_slides": 12,
+  "notes_pages": 3,
+  "algorithm_snapshot": "MO-SCAR-ANLS v0.1",
+  "evidence": {
+    "run_plot": "Uploaded MO_SCAR_ANLS_convergence(2).ipynb, executed 20000 evaluations, small instance, seed 6000",
+    "ablations": "Original outputs/development_summary.csv, 3 seeds per configuration, 5000 evaluations",
+    "run_50000": "User-provided image(20261118-222020).png; final HV approximately 0.50; instance, seed and exact configuration not shown.",
+    "run_100000": "User-provided image(20261118-230124).png; user identifies large instance and 100000 budget; final HV approximately 0.31; seed and exact configuration unverified.",
+    "run_1000000": "Complete user-uploaded notebook_small_6000_1000000.json, one million evaluations, small instance, search seed 6000. Trace checkpoint rows belong to this one trajectory.",
+    "run_3000": "Executed MO_SCAR_ANLS_VSCode(1).ipynb re-read during update: 3000 calls, final HV 0.4221566956214208, scalar 0.373009840049083.",
+    "five_million": "Earlier screenshot documents an unfinished run. No completed result supplied."
+  },
+  "examples": "All operator arithmetic examples are illustrative, not additional runs.",
+  "source_hashes": {
+    "SimpleDarkBlue_Beamer_Theme.zip": "78f2e6587b902c6063638b84a20b208bfad0903ca1c446235c759afd57c992af",
+    "MO_SCAR_ANLS_convergence(2).ipynb": "37437561131466fd60e657f4e441e36994a7f8414c0246e5ff8f54c33fd416af",
+    "development_summary.csv": "043b6339732ae80a059a52d10768ead564352915a8430a1497fcaac43fd58b46",
+    "image(20261118-222020).png": "82d332c28bc58f8e6b570553481cac595374b1d94dc6afeec035ca84ec888cd5",
+    "image(20261118-230124).png": "3b230e838ad0674d74a170fdac4bd7d39bfaa4391b513acf703243ef8330977c",
+    "notebook_small_6000_1000000.json": "a01f56b2a5a8e3e033873c15b4c3ce3f194f4674f3e1942c76f6159e80f5dfec",
+    "training_50_scenarios_small.csv": "6a5d5aab5303571e58a352b395e4aa38fe4c57a097fa3ec035acd1422d534f47"
+  },
+  "presentation_cleanup": "Removed all code-source footers and implementation filename/function reference tables. Kept literature references and algorithm explanations.",
+  "cover_cleanup": "Removed the line Implementation walkthrough and parameter-validation plan.",
+  "updated": "2026-11-29",
+  "algorithm_changed": false,
+  "new_optimizer_runs": false,
+  "independent_schedule_verification": "All 40 archive schedules and the historical best recalculated on the original small instance. Best-schedule test vector newly computed for this update.",
+  "revision": "Previous scalar project baselines replace external methods as the immediate comparison. Historical mean/SD table added; no matched rerun or significance claim.",
+  "scenario_table": {
+    "instance": "small: N=20, seed=120",
+    "training_seed": 121,
+    "rows": 50,
+    "summary": "attenuation, ambient light, availability count and mean link rate",
+    "verification": "Replayed generator; availability exact, rates within 1e-14; no optimizer rerun",
+    "numpy_version": "2.3.5"
+  },
+  "new_analysis": "742/791 destroy and 747/791 repair recorded snapshots have all weights at 0.05. Shares describe snapshots, not runtime.",
+  "appendix_slides": 9,
+  "comparison_baselines": [
+    "SA",
+    "ILS",
+    "GA"
+  ],
+  "baseline_model_sha256": "84c6879e05ca01b20c7d27509fce0cb139e8f954e30a5a22c0f72b28c3cc0554"
+}

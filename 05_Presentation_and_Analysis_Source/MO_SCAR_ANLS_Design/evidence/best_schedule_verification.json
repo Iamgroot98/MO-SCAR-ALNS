@@ -1,0 +1,19 @@
+{
+  "verification": "Recomputed during presentation update using original v0.1 synthetic instance N=20, topology seed=120, H=10, S=50, S_test=100. No optimizer rerun.",
+  "best_training_objectives": [
+    0.5352490502982807,
+    0.3883495145631068,
+    0.037385634550836724
+  ],
+  "best_test_objectives": [
+    0.5385947537519392,
+    0.3883495145631068,
+    0.05165120562944548
+  ],
+  "best_test_scalar": 0.34743811755854137,
+  "archive_count_verified": 40,
+  "maximum_archive_training_error": 1.1102230246251565e-16,
+  "best_feasible": true,
+  "best_active_assignments": 40,
+  "best_in_final_archive": false
+}

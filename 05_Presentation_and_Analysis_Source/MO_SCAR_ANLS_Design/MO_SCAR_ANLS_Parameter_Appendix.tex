@@ -1,0 +1,169 @@
+\documentclass[aspectratio=169,xcolor={dvipsnames,table},11pt]{beamer}
+\usetheme{SimpleDarkBlue}
+\usepackage{amsmath,amssymb,booktabs,tabularx,graphicx,tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{listings}
+\setbeamertemplate{navigation symbols}{}
+\newcommand{\code}[1]{{\ttfamily\footnotesize\detokenize{#1}}}
+\newcommand{\exampletag}{\par\vspace{.35em}{\scriptsize\color{MediumBlue}Illustrative example; values do not represent a new simulation.}}
+\newcommand{\codefoot}[1]{\par\vfill{\tiny\color{MediumBlack}Code: \texttt{\detokenize{#1}}}}
+\title{MO-SCAR-ANLS}
+\subtitle{Algorithm overview and verified results}
+\author{Moshiur Ahmed}
+\institute{ICS 611 \quad Student ID: 202520270}
+\date{29 November 2026}
+\hypersetup{pdftitle={MO-SCAR-ANLS: Algorithm Overview and Verified Results},pdfauthor={Moshiur Ahmed}}
+
+
+
+
+
+
+
+\begin{document}
+\begin{frame}{Network and service parameters}
+\fontsize{8.6}{10}\selectfont\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{.93}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.28\textwidth}>{\raggedright\arraybackslash}X}\toprule
+Parameter & Value & Role / basis\\\midrule
+Nodes and topology seeds & 20/120; 30/130; 40/140 & Fixed small, medium and large development instances\\
+Deployment region & $300\times300$ m, uniform 2-D positions & Synthetic topology assumption\\
+Slots / duration & 10 / 1 s & Ten-second scheduling horizon\\
+Maximum link rate & 1 Mbps & Rate ceiling in the simplified model\\
+Node energy & $U(40,100)$ J & Heterogeneous usable snapshot budgets\\
+TX / RX energy & 10 / 1 J per activation & Assumed communication energy costs\\
+Priority / activation cap & Integers 1--3 / 1--4 & Weighted service and useful-attempt upper bounds\\
+Demand & $q_e=n_e\tau\bar r_e$ & Nominal per-link delivered-data target\\
+Floating nodes / drift & 20\% / 5 m disk radius & Scenario-dependent geometry\\
+\bottomrule\end{tabularx}
+\par\vspace{.5em}\footnotesize Model assumptions require physical evidence. Optimizer performance alone does not calibrate them.
+\note{All values describe the unchanged original synthetic benchmark. Source comments associate area, maximum rate, floating fraction and drift with the base paper, but exact page/table provenance has not been verified. Other values are experimental assumptions rather than measured sea data. Uniform disk drift uses a square-root radial draw. There is no idle, movement or acquisition energy term.}
+\end{frame}
+\begin{frame}{Channel and scenario parameters}
+\fontsize{8.6}{10}\selectfont\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{.93}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.28\textwidth}>{\raggedright\arraybackslash}X}\toprule
+Parameter & Value & Role / basis\\\midrule
+Nominal attenuation / variability & $0.15$ m$^{-1}$ / log-SD $0.25$ & Lognormal scenario attenuation\\
+Reference / interference range & 60 / 70 m & Link-budget reference and interference geometry\\
+Beam half-angle & $30^\circ$ & Directional interference region\\
+Pointing SD / availability cutoff & $10^\circ$ / $25^\circ$ & Random alignment and outage rule\\
+Ambient light / nominal value & 1,500--3,000 / 2,250 lux & Random background and nominal link filtering\\
+Ambient multiplier & $1+0.25(\ell-1500)/1500$ & Simplified attenuation of SNR-like metric\\
+Candidate / available SNR & 1.2 / 1.0 & Nominal link filter and scenario availability\\
+Rate saturation SNR & 2.0 & Rate proportional to SNR/2 until capped\\
+Training / test sample & 50 / 100 & Fixed search sample / independent holdout\\
+Conflict threshold / CVaR level & 0.20 / 0.90 & Hard-pair exclusion / worst-decile loss\\
+\bottomrule\end{tabularx}
+\par\vspace{.5em}\footnotesize These are synthetic model settings. CVaR averages 5 training or 10 test losses.
+\note{The SNR-like expression is exp(-c d + 0.15 times 60) divided by the ambient multiplier, multiplied by cos-squared pointing error. Availability requires both SNR at least one and pointing magnitude at most twenty-five degrees. Attenuation 0.15 is the lognormal scale or median rather than the arithmetic mean. CVaR level is an application-risk preference; fifty and one hundred are computational sample choices. None establishes a calibrated physical reliability target.}
+\end{frame}
+\begin{frame}{All 50 training scenarios: small instance}
+\input{evidence/scenario_table.tex}
+\note{This is one table of all fifty training scenarios, arranged as two aligned blocks of twenty-five to fit a slide. Attenuation and ambient light are scenario-level draws. Available links counts availability before applying a schedule. Rate is the average across all forty-four candidate links including zero-rate outages. Values are reconstructed using topology seed 120 and training seed 121, without rerunning optimization. The reconstruction exactly matches availability and reproduces rates within 1e-14. The CSV also contains mean absolute pointing error, mean floating-node drift and interfering-pair count. The NPZ preserves the full node/link scenario data. The sample ranges from 21 to 44 available links. These summary columns do not imply that every link has one common rate or pointing angle.}
+\end{frame}
+\begin{frame}{Complete search configuration}
+\small
+\begin{tabularx}{\textwidth}{lXlX}\toprule
+Control & Value & Control & Value\\\midrule
+Evaluation budget & 5,000 default; 1,000,000 run & Reaction factor & 0.20\\
+Archive capacity & 40 & Exploration mixture & 0.10\\
+Initial schedules & 8 & Restart probability & 0.25\\
+Removal cap & 8 & Start temperature & 0.01\\
+Removal fraction & 0.25 & End temperature & 0.0001\\
+Candidate pool & 20 & Log interval & 100\\
+Repair rounds & 4 & Adaptation & Enabled\\
+Exact components & 7 & Exact repair & Enabled\\
+Update segment & 20 & Per-call validation & Disabled\\
+\bottomrule\end{tabularx}
+\par\vspace{.7em}Exact repair further caps removals at three and adapts pool size to the remaining budget. These settings are prototype defaults, not tuned optima.
+
+\note{All eighteen configuration fields are listed. The default budget is five thousand, overridden to one million in the completed long run. The configuration values were checked against the saved JSON. Other internal and numerical constants follow. Exact components can be configured from one to twelve as an engineering guard.}
+\end{frame}
+\begin{frame}{Internal heuristic controls}
+\fontsize{8.6}{10}\selectfont\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{.93}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.28\textwidth}>{\raggedright\arraybackslash}X}\toprule
+Constant & Value & Role\\\midrule
+Historical scalar weights & 0.4 / 0.3 / 0.3 & Initialization, singleton ranking and scalar reporting\\
+Historical-direction probability & 0.10 & Continuity with earlier scalar preference\\
+Random direction distribution & Dirichlet(1,1,1) & Uniform sampling over the objective-weight simplex\\
+Restart probability & 0.25 & Uniform archive restart before an iteration\\
+Same-slot / relatedness bonuses & 0.5 / 0.5 & Related removal and component ranking\\
+Removal-score perturbation & 0.05 times Uniform(0,1) & Randomize structured removal rankings\\
+Candidate-order noise & Unit-scale Gumbel & Randomize link ordering\\
+Activation thinning range & 0.15--1.0 & Initial schedule-density variation\\
+\bottomrule\end{tabularx}
+\par\vspace{.5em}\footnotesize Rationales explain intended behavior. They do not establish numerical optimality.\par\vspace{.4em}\footnotesize Reward coefficients: 5 (HV gain), 2 (insertion), 0.5 (acceptance), 100 (gain size), divided by evaluations. Adaptive weights: initial 1, floor 0.05.
+\note{These internal controls are part of the implemented design and do not have demonstrated tuned values. Identical numbers can have unrelated purposes: removal perturbation 0.05 differs from the adaptive weight floor 0.05. The historical scalar does more than monitor results. Uniform weights on the simplex do not guarantee uniform front coverage or discovery of every unsupported trade-off.}
+\end{frame}
+\begin{frame}{Numerical safeguards}
+\fontsize{8.6}{10}\selectfont\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{.93}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.28\textwidth}>{\raggedright\arraybackslash}X}\toprule
+Numerical control & Value & Use\\\midrule
+Dominance / tie key & 12 decimal places & Stable objective equivalence\\
+Improving insertion threshold & $10^{-12}$ & Avoid accepting numerical near-ties\\
+Gain normalization floor & $10^{-12}$ & Avoid division by a vanishing median gain\\
+HV improvement / loss guard & $10^{-13}$ & Credit detection and archive non-loss check\\
+HV pruning tie tolerance & $10^{-14}$ & Resolve nearly equal contributions\\
+Addition energy tolerance & $10^{-10}$ J & Numerically stable eligibility check\\
+Full feasibility energy tolerance & $10^{-9}$ J & Independent feasibility check\\
+Independent objective agreement & Absolute $10^{-12}$, relative zero & Cross-check evaluator consistency\\
+\bottomrule\end{tabularx}
+\par\vspace{.5em}\footnotesize The evidence bundle includes a complete parameter register for model, search and experimental settings.
+\note{These constants support numerical behavior rather than application preferences. They should be checked with near-tie and boundary tests rather than optimized for higher hypervolume. Stored objectives retain full precision even though archive keys round to twelve decimals. Runtime cost analysis counts arithmetic operations and does not attempt a bit-complexity analysis of arbitrary precision input data.}
+\end{frame}
+\begin{frame}{Optional bounded-change rescheduling}
+\fontsize{8.6}{10}\selectfont\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{.93}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.28\textwidth}>{\raggedright\arraybackslash}X}\toprule
+Control & Setting & Effect\\\midrule
+Reference schedule & Optional previous schedule & Restrict changes relative to a known allocation\\
+Change bound & $K=12$ in snapshot demonstration & Limit assignment Hamming distance\\
+Projection ranking & Priority times mean current training rate & Retain useful feasible old assignments\\
+Bounded initialization & 10 edit attempts, add/remove probability 0.5 & Diversify a projected warm start\\
+Snapshot search budget / seed & 2,000 / 7000 & Saved demonstration configuration\\
+New training / test seeds & 9120 / 9121 & Changed environment with preserved link IDs\\
+\bottomrule\end{tabularx}
+\par\vspace{.5em}\footnotesize Static benchmark runs do not enable the change bound.
+\note{A slot shift counts as two assignment flips. Old archive entries must be current-feasibility filtered and rescored, and the caller must preserve or map candidate-link identities. The saved demonstration reports eleven flips for its best schedule. Greedy projection failure does not prove infeasibility. Enforcing stability during intermediate removal can exclude moves whose final schedule would otherwise satisfy the bound. Live timing and distributed execution are not implemented.}
+\end{frame}
+\begin{frame}{Earlier ablations: three seeds, 5,000 evaluations}
+
+Small instance, 5,000 evaluations per run, three search seeds:
+\vspace{.5em}
+
+\begin{tabularx}{\textwidth}{lrr}\toprule
+Variant & Mean final HV $\uparrow$ & Sample SD\\\midrule
+Full hybrid & 0.409521 & 0.059674\\
+Uniform operator selection & \textbf{0.414434} & 0.065940\\
+Exact repair disabled & 0.409101 & 0.064434\\\bottomrule
+\end{tabularx}
+\vspace{.7em}
+\begin{itemize}
+\item Adaptation does not have the highest observed mean.
+\item Exact repair's observed mean advantage is very small.
+\item Three seeds on one topology provide exploratory evidence.
+\end{itemize}
+
+\note{The uniform-selection variant actually disables adaptive operator selection; it does not freeze the changing objective direction. The deck therefore calls it uniform operator selection. The ablations use equal full-schedule objective-call budgets but can differ in CPU and uncounted helper work. Standard deviations describe seed variability, not confidence intervals. The figures are not evidence that components are equivalent or ineffective either. More seeds and independent topologies are necessary, with comparable tuning effort for competitors.}
+\end{frame}
+\begin{frame}{Literature foundations}
+
+\small
+\begin{tabularx}{\textwidth}{lX}\toprule
+Reference & Relevant idea\\\midrule
+Ropke and Pisinger (2006) & Adaptive destroy--repair search\\
+Jaszkiewicz (2002) & Changing scalar preferences in multiobjective search\\
+Deb et al. (2002) & Pareto-based multiobjective optimization\\
+Rockafellar and Uryasev (2000) & Conditional value-at-risk\\\bottomrule
+\end{tabularx}
+\vspace{.8em}
+\footnotesize
+ALNS: DOI 10.1287/trsc.1050.0135.\\
+MOGLS: DOI 10.1016/S0377-2217(01)00104-7.\\
+NSGA-II: DOI 10.1109/4235.996017.\\
+CVaR: DOI 10.21314/JOR.2000.038.
+
+\vspace{.4em}
+\footnotesize Wireless scheduling complexity: DOI 10.1155/2010/418934.
+
+\note{These references explain the general foundations. NSGA-II provides a Pareto-search reference, not an implemented genetic component. CVaR defines the risk objective rather than a search procedure. The prototype combines these broad ideas with problem-specific scheduling operators. Broader novelty and empirical superiority remain to be established through a targeted literature review and controlled experiments.}
+\end{frame}
+\end{document}

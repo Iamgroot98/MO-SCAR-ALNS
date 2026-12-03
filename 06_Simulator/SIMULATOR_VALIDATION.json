@@ -1,0 +1,19 @@
+{
+  "presets_checked": [
+    "small",
+    "medium",
+    "large"
+  ],
+  "exact_array_regeneration": true,
+  "example_feasibility": true,
+  "empty_schedule_objectives": [
+    1,
+    0,
+    0
+  ],
+  "model_sha256": "84c6879e05ca01b20c7d27509fce0cb139e8f954e30a5a22c0f72b28c3cc0554",
+  "model_byte_identical_to_existing_experiment_model": true,
+  "incremental_full_objective_agreement": true,
+  "notebook_code_cells_executed_sequentially": true,
+  "new_optimization_runs": 0
+}

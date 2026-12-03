@@ -1,0 +1,205 @@
+\documentclass[aspectratio=169,xcolor={dvipsnames,table},11pt]{beamer}
+\usetheme{SimpleDarkBlue}
+\usepackage{amsmath,amssymb,booktabs,tabularx,graphicx,tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{listings}
+\setbeamertemplate{navigation symbols}{}
+\newcommand{\code}[1]{{\ttfamily\footnotesize\detokenize{#1}}}
+\newcommand{\exampletag}{\par\vspace{.35em}{\scriptsize\color{MediumBlue}Illustrative example; values do not represent a new simulation.}}
+\newcommand{\codefoot}[1]{\par\vfill{\tiny\color{MediumBlack}Code: \texttt{\detokenize{#1}}}}
+\title{MO-SCAR-ANLS}
+\subtitle{Algorithm overview and verified results}
+\author{Moshiur Ahmed}
+\institute{ICS 611 \quad Student ID: 202520270}
+\date{29 November 2026}
+\hypersetup{pdftitle={MO-SCAR-ANLS: Algorithm Overview and Verified Results},pdfauthor={Moshiur Ahmed}}
+
+
+
+
+
+
+
+
+
+
+\begin{document}
+\begin{frame}[plain]
+\titlepage
+\note{This presentation summarizes the implemented v0.1 scheduling method and verified results. The short main deck presents the essential design. The separate appendix preserves full parameter tables, the actual fifty-scenario sample, earlier results and references.}
+\end{frame}
+\begin{frame}{Optimization objectives}
+
+Choose link--slot assignments under interference, node-energy and activation constraints.
+\[
+\min_x\;\bigl(f_1(x),f_2(x),f_3(x)\bigr).
+\]
+\begin{tabularx}{\textwidth}{lX}\toprule
+Objective & Meaning\\\midrule
+$f_1$: delivery shortfall & Minimize $1-$ average weighted delivery / total weighted demand.\\
+$f_2$: energy & Minimize normalized energy of scheduled transmission attempts.\\
+$f_3$: adverse loss & Minimize normalized CVaR$_{0.9}$ of weighted failed-attempt loss.\\\bottomrule
+\end{tabularx}
+\par\vspace{.6em}\small
+Small instance: 20 nodes, 44 links, 10 slots. Optimize on 50 fixed scenarios and assess on 100 independent scenarios.
+
+\note{The system objectives are all minimized and represent average priority-weighted service shortfall, scheduled communication energy and adverse-scenario failed-attempt loss. The candidate is a binary link-slot assignment matrix. Success requires availability and zero modeled interference. Energy charges 10 J at the transmitter and 1 J at the receiver for every attempt, including failures. CVaR averages the five largest training losses at confidence level 0.9. Delivered data is capped by link demand. Unscheduled demand contributes to shortfall but not failed-attempt loss, so the empty schedule remains the endpoint (1,0,0). These are optimization objectives; the following slide states the research question and experimental objectives.}
+\end{frame}
+\begin{frame}{Research gap and study objectives}
+
+\textbf{Gap to test}
+\par\vspace{.4em}
+Can the proposed search provide useful service--energy--risk alternatives while remaining competitive with the previous SA, ILS and GA under a common computational budget?
+\par\vspace{.7em}\small
+\begin{tabularx}{\textwidth}{lX}\toprule
+Study objective & Required evidence\\\midrule
+Design feasible trade-offs & Jointly minimize delivery shortfall, energy and adverse loss.\\
+Compare with previous methods & Use the same scalar $F=0.4f_1+0.3f_2+0.3f_3$, instances, scenarios and full evaluation accounting.\\
+Assess added value & Measure Pareto quality separately, and test adaptation and exact repair through repeated-run ablations.\\\bottomrule
+\end{tabularx}
+\par\vspace{.5em}\footnotesize
+Current single hybrid runs and older budget counters do not establish superiority.
+
+\note{The requested project baselines are the earlier SA, ILS and GA, not NSGA-II or an external MO-ALNS. They optimize the identical historical scalar on the same model and fixed topology seeds. The hypothesis is useful multiobjective alternatives while retaining competitive scalar quality under controlled computation. Existing hybrid runs are single observations and the saved SA/ILS budget counters count attempts rather than precisely the same full objective-call units. A matched repeated study is required before a performance claim. Pareto quality requires a separately specified fair set-based evaluation; a thirty-run union cannot simply be compared with one hybrid archive.}
+\end{frame}
+\begin{frame}{Algorithm flow}
+
+\centering
+\begin{tikzpicture}[node distance=.22cm and .85cm,
+box/.style={draw=DarkBlue,rounded corners,align=center,minimum height=.60cm,text width=5.0cm,font=\small},
+side/.style={box,text width=3.35cm},arr/.style={-{Latex},thick,DarkBlue}]
+\node[box] (init) {Evaluate feasible starts\\Initialize trajectory and archive};
+\node[box,below=of init] (budget) {Evaluation budget remains};
+\node[box,below=of budget] (choose) {Choose parent, scalar direction\\and destroy--repair pair};
+\node[box,below=of choose] (repair) {Destroy and evaluate core\\Repair and evaluate candidates};
+\node[box,below=of repair] (accept) {SA trajectory acceptance\\Operator credit and adaptation};
+\node[side,right=of budget] (out) {Return archive, scalar best\\and search diagnostics};
+\node[side,right=of repair] (archive) {Archive update\\after evaluation};
+\draw[arr](init)--(budget);\draw[arr](budget)--node[right,font=\scriptsize]{yes}(choose);
+\draw[arr](budget)--node[above,font=\scriptsize]{no}(out);
+\draw[arr](choose)--(repair);\draw[arr](repair)--(accept);
+\draw[arr](repair)--(archive);
+\draw[arr](accept.west)--++(-.45,0)|-(budget.west);
+\end{tikzpicture}
+
+\note{The flow separates the current trajectory from retained trade-offs. Initialization already evaluates candidates and updates the archive. Each iteration may restart from a uniformly sampled archive entry, draws a scalar direction and independently selects one destroy and one repair operator. The core and all feasible repair trials enter the central evaluator and archive. SA acceptance controls the next current state only. Adaptive rewards use archive improvement over the entire iteration. The loop stops at its configured evaluation budget rather than at a convergence test.}
+\end{frame}
+\begin{frame}{Destroy and repair rearrange a feasible schedule}
+
+\begin{tabularx}{\textwidth}{lX}\toprule
+Mechanism & Action\\\midrule
+Destruction & Remove assignments using random, conflict, adverse-loss or energy-pressure priorities.\\
+Greedy repair & Insert the best sampled improvement.\\
+Regret-2 repair & Prioritize a link whose best placement is difficult to replace.\\
+Restricted exact repair & Test every feasible combination in a pool of at most seven additions.\\\bottomrule
+\end{tabularx}
+\par\vspace{.7em}
+Every proposed schedule must satisfy the hard constraints.
+\par\vspace{.4em}\small
+Exact repair guarantees the best combination within its sampled pool, not the global network optimum.
+
+\note{One destroy and one repair method execute per iteration. Destruction frees slots and energy while preserving a core. Repair components are feasible link-slot additions; removed assignments are considered first. Greedy and regret repair evaluate full scenario outcomes for sampled additions. Regret compares best and second-best sampled placement costs among improving links. Exact repair enumerates a bounded pool, which yields a restricted certificate only. All evaluated cores and alternatives can update the archive.}
+\end{frame}
+\begin{frame}{Main search settings bound the work per iteration}
+
+\small
+\begin{tabularx}{\textwidth}{lrX}\toprule
+Setting & Value & Role\\\midrule
+Initial schedules / archive & 8 / 40 & Starting diversity / retained trade-offs\\
+Removal fraction / cap & 25\% / 8 & Limited structural change\\
+Candidate pool / repair rounds & 20 / 4 & Bound sampled insertion effort\\
+Exact addition pool & 7 & At most 128 subsets\\
+Archive restart probability & 0.25 & Explore from another retained schedule\\
+Historical direction probability & 0.10 & Otherwise use Dirichlet$(1,1,1)$ weights\\
+Temperature endpoints & $0.01,\ 0.0001$ & Reduce worsening-move acceptance\\\bottomrule
+\end{tabularx}
+\par\vspace{.6em}\normalsize
+These are prototype defaults. Full settings and numerical controls appear in the appendix.
+
+\note{Initial construction is feasible random insertion followed by thinning. The initial trajectory uses historical weights 0.4, 0.3 and 0.3. Removal is at least one when possible and capped at three for exact repair. The candidate pool samples up to two new slot alternatives per link. The chosen direction changes each iteration and guides both repair and acceptance. These settings have computational rationales but have not been selected through systematic hybrid tuning.}
+\end{frame}
+\begin{frame}{Acceptance, learning and retention have separate roles}
+
+\begin{tabularx}{\textwidth}{lX}\toprule
+Current trajectory & Accept nonworsening candidates. Accept worsening candidates with probability $e^{-\Delta/T}$.\\
+Operator learning & Reward archive progress per evaluation. Update weights every 20 iterations.\\
+Pareto archive & Retain nondominated alternatives, independently of trajectory acceptance.\\\bottomrule
+\end{tabularx}
+\par\vspace{.7em}
+$\Delta$ is the candidate's scalar-cost increase under the current objective direction. Temperature falls as the evaluation budget is used.
+\par\vspace{.5em}\small
+The hybrid builds on ALNS, scalarization, SA and Pareto retention. Novelty and component advantages require separate evidence.
+
+\note{Archive updates occur for every evaluated schedule before the final acceptance decision. The archive uses a capacity of forty and reference point 1.05 in each objective, removing the smallest marginal hypervolume contributor on overflow. Operator rewards include hypervolume gain, insertion and acceptance, normalized by full-schedule calls. The reaction factor is 0.2, uniform exploration mixture 0.1 and weight floor 0.05. Temperature uses consumed calls divided by the configured total budget, so changing the budget changes the trajectory.}
+\end{frame}
+\begin{frame}{The general problem is hard; search work is budgeted}
+
+\begin{itemize}
+\item General conflict-graph scheduling is \textbf{NP-hard}: its one-slot delivery case contains Maximum Independent Set.
+\item Main dense objective-evaluation workload:
+\[
+O(BSE^2H).
+\]
+\end{itemize}
+\begin{tabularx}{\textwidth}{lX}\toprule
+$B$ & Evaluated schedules\\
+$S,E,H$ & Training scenarios, candidate links and slots\\\bottomrule
+\end{tabularx}
+\par\vspace{.6em}\small
+Sparse conflicts can reduce evaluation cost. Archive management and feasibility checks add work. The reduction does not separately prove hardness for the generator's restricted geometric graph family.
+
+\note{The hardness argument allows a supplied general conflict graph, one slot, identical available rates and sufficient energy. Selecting the largest compatible link set is then Maximum Independent Set. This does not automatically establish hardness for a particular geometric generator. The runtime expression describes main dense evaluation work rather than a tight bound for the complete algorithm. Exact subset trials already consume B, so no extra factor of 2 to the seventh should multiply that expression. The current archive overflow routine adds an upper bound of order A cubed log A, with A the archive capacity.}
+\end{frame}
+\begin{frame}{The million-evaluation run improved the retained set}
+
+\centering
+\includegraphics[width=.99\textwidth]{assets/short_convergence.pdf}
+\par\vspace{.4em}\small
+Small instance, seed 6000. HV: \textbf{0.363708 to 0.545255} (+49.92\%). Search time: \textbf{29 h 29 min}. Last scalar-trace improvement: about 383,600 evaluations.
+
+\note{This is one completed run on the small instance, with a million objective evaluations and 15802 iterations. Higher hypervolume means a better retained set under the chosen normalization and reference point. The fixed historical scalar is lower-is-better and reaches 0.341820. The 49.92 percent gain is relative to this run initialization, not relative to another algorithm. The scalar stabilizes before the archive because improvements in other trade-off regions need not improve the fixed weighted sum. Runtime is contextual to the execution environment.}
+\end{frame}
+\begin{frame}{Schedules offer different service--energy trade-offs}
+
+\centering
+\includegraphics[width=.99\textwidth]{assets/short_front.pdf}
+\par\vspace{.4em}\small
+Training sample: each dot is one retained schedule. Further left means more delivery; lower means less energy. Color shows normalized tail loss. The star marks the historical scalar best.
+
+\note{The plotted schedules use the fifty training scenarios. Every retained schedule was also evaluated on one hundred independent test scenarios; the next slide gives the historical-best holdout results. The star schedule was pruned from the bounded archive and stored separately. Lower shortfall means more delivered weighted demand. Lower energy means fewer communication costs. Color shows failed-attempt tail loss. The maximum-service archived point has about 59.04 percent training weighted delivery; the historical scalar best has 46.48 percent. The demand normalization bound may be unattainable.}
+\end{frame}
+\begin{frame}{The results also expose limits of the current design}
+
+\small
+\begin{tabularx}{\textwidth}{lXX}\toprule
+Observation & Numerical evidence & Interpretation\\\midrule
+Late progress & Final 100,000 calls add 0.00578\% HV & Practical stabilization in this run\\
+Average service & 46.48\% train; 46.14\% test & Similar average delivered demand\\
+Tail loss & 0.037386 train; 0.051651 test & Greater variation in adverse-loss estimates\\
+Adaptive floor & All weights equal in 93.81\% / 94.44\% of recorded destroy / repair snapshots & Uniform selection at those snapshots\\\bottomrule
+\end{tabularx}
+\par\vspace{.6em}\normalsize
+One run does not prove global convergence or generalization. Snapshot shares are not fractions of runtime.
+
+\note{The last HV gain occurs at iteration evaluation 999727, so late gains are nonzero despite practical stabilization. The second half-million calls add approximately 0.568 percent HV with no scalar-best improvement. The historical-best CVaR increase is about 38.16 percent relative, but its absolute increase is 0.014266 and it is not a packet-loss probability. With only five training and ten test tail observations, sampling stability needs investigation. The operator-floor analysis finds 742 of 791 destroy and 747 of 791 repair snapshots with every weight at 0.05, implying uniform probabilities then. This is a mechanical observation, not proof that any alternative setting would be superior.}
+\end{frame}
+\begin{frame}{Previous SA, ILS and GA: historical comparison}
+
+Small instance. $F=0.4f_1+0.3f_2+0.3f_3$; lower is better.
+\par\vspace{.5em}\small
+\begin{tabularx}{\textwidth}{lrrX}\toprule
+Method & Nominal budget & Runs & Training $F$: mean $\pm$ sample SD, or single value\\\midrule
+SA & 20,000 & 30 & $0.341715\pm0.000314$\\
+ILS & 20,000 & 30 & $0.341541\pm0.000514$\\
+GA & 20,000 & 30 & $0.342343\pm0.000735$\\
+MO-SCAR-ANLS & 20,000 & 1 & 0.356745\\
+MO-SCAR-ANLS & 1,000,000 & 1 & 0.341820\\\bottomrule
+\end{tabularx}
+\par\vspace{.6em}\normalsize
+The current evidence does not show a scalar advantage over SA or ILS. The million run uses 50 times the nominal budget.
+\par\vspace{.5em}\footnotesize
+Historical context only: budget-counter definitions differ. A matched full-evaluation, repeated-run comparison is still required.
+
+\note{The prior report and raw records contain thirty SA, thirty ILS and thirty GA outcomes per instance, all at nominal budget twenty thousand. The model file is byte-identical to the hybrid model. The small training means and sample standard deviations are computed directly from the raw final scores. The hybrid twenty-thousand result is from the executed notebook with seed 6000, not a checkpoint of the million run. It is worse than all three baseline means for the historical scalar, but one run cannot establish an algorithm-family ranking. The million result is also one run and uses fifty times the nominal budget. Its scalar lies between the prior SA/ILS and GA means; this does not demonstrate a fair-budget advantage over GA. Its test scalar 0.347438 is worse than the prior test means: SA 0.345394, ILS 0.345717 and GA 0.346123. No p-value or significance claim is made. SA and ILS count attempted moves and extra initial objective calculations differently from GA and the hybrid. New repeated runs with common full-evaluation accounting are needed. The old fixed-weight methods return scalar-focused outputs, so hypervolume comparisons require an explicit common reporting protocol rather than pooling thirty final outputs against one hybrid archive.}
+\end{frame}
+\end{document}
