@@ -1,0 +1,15 @@
+test_adaptive_probabilities (test_hybrid.GeometryTests.test_adaptive_probabilities) ... ok
+test_archive_cap_dominance_ties_and_nonloss (test_hybrid.GeometryTests.test_archive_cap_dominance_ties_and_nonloss) ... ok
+test_hypervolume_against_independent_box_union (test_hybrid.GeometryTests.test_hypervolume_against_independent_box_union) ... ok
+test_all_repairs_and_reproducibility (test_hybrid.SearchTests.test_all_repairs_and_reproducibility) ... ok
+test_exact_restricted_optimum_independent_enumeration (test_hybrid.SearchTests.test_exact_restricted_optimum_independent_enumeration) ... ok
+test_invalid_settings (test_hybrid.SearchTests.test_invalid_settings) ... ok
+test_online_zero_change_and_reference_only_api (test_hybrid.SearchTests.test_online_zero_change_and_reference_only_api) ... ok
+test_small_and_awkward_budgets_no_overrun (test_hybrid.SearchTests.test_small_and_awkward_budgets_no_overrun) ... ok
+test_warm_archive_objectives_are_rescored (test_hybrid.SearchTests.test_warm_archive_objectives_are_rescored) ... ok
+test_warm_start_new_conflicts_and_projection_failure (test_hybrid.SearchTests.test_warm_start_new_conflicts_and_projection_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.808s
+
+OK

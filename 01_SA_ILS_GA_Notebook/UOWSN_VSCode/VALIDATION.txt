@@ -1,0 +1,7 @@
+Notebook validated against nbformat 4. All 29 cells (14 executable code cells) were checked by headless IPython execution.
+Quick mode: 27 optimizer trials completed; all final schedules feasible and scores recomputed independently.
+Saved mode: all 270 reference schedules verified, and generated descriptive statistics match the corrected report CSV within 1e-14.
+Resume: the completed quick checkpoint was successfully reused.
+The notebook includes unchanged original simulator and GA implementations.
+VS Code itself was not launched; the notebook uses a standard Python Jupyter kernel.
+The full 270-run optimizer experiment was not repeated for this notebook conversion.

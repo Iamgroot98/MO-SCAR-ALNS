@@ -1,0 +1,16 @@
+{
+  "prototype": "MO-SCAR-ANLS v0.1",
+  "source_model_archive_library_id": "libfile_940a7a6602308191b2520a5458502032",
+  "source_model_archive_version": 2,
+  "unchanged_model_files": [
+    "uowsn.py",
+    "aco.py"
+  ],
+  "solver_sha256": "8305a3576841cb80d25e8c0a4eea63a04c2697c00455f78437bb548a4d08b65c",
+  "development_trials": 15,
+  "snapshot_demonstrations": 1,
+  "unit_tests": 10,
+  "independently_audited_archive_schedules": 633,
+  "notebook_fresh_search_evaluations": 3000,
+  "vscode_gui_launched": false
+}

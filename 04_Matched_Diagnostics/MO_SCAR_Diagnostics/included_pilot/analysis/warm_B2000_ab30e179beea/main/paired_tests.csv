@@ -1,0 +1,7 @@
+nodes,instance_seed,budget,warm,baseline,metric,paired_runs,median_MO_minus_baseline,p_raw,status,p_holm
+20,120,2000,True,SA,training_F,3,0.0,,Descriptive only: fewer than 10 paired runs,
+20,120,2000,True,SA,test_HV,3,0.065875085317,,Descriptive only: fewer than 10 paired runs,
+20,120,2000,True,ILS,training_F,3,0.0,,Descriptive only: fewer than 10 paired runs,
+20,120,2000,True,ILS,test_HV,3,0.064404154385,,Descriptive only: fewer than 10 paired runs,
+20,120,2000,True,GA,training_F,3,0.0,,Descriptive only: fewer than 10 paired runs,
+20,120,2000,True,GA,test_HV,3,-0.000387566749,,Descriptive only: fewer than 10 paired runs,

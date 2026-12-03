@@ -1,0 +1,752 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{placeins}
+\usepackage{array}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\title{Multiobjective Scenario- and Conflict-Aware Large Neighborhood Search for Online Link Scheduling in Dynamic Underwater Optical Wireless Sensor Networks}
+
+\author{\IEEEauthorblockN{Moshiur Ahmed (ID 202520270)}
+\IEEEauthorblockA{\textit{Course: ICS 611 -- Consolidated Term Report} \\
+\textit{Department of Electrical Engineering}\\
+\textit{King Fahd University of Petroleum \& Minerals}\\
+Dhahran, Saudi Arabia}
+}
+
+\maketitle
+\thispagestyle{plain}
+\pagestyle{plain}
+\raggedbottom
+
+\begin{abstract}
+Underwater optical wireless sensor networks require schedules that balance delivered throughput, communication energy, and outage risk. This report formulates a scenario-based link-scheduling problem, reviews five relevant metaheuristics, and evaluates Simulated Annealing (SA), Iterated Local Search (ILS), a feasible slot-set Genetic Algorithm (GA), and Ant Colony Optimization (ACO) on one weighted scalar fitness. Each method was run with 30 independent seeds on each of three synthetic network instances. The search counter was limited to 20,000 per run, with algorithm-specific counting rules rather than an exact common objective-call budget. The archived 270 SA/ILS/GA schedules and 90 new ACO schedules were feasible. ACO parameters were selected using 50 additional development runs on a separate topology. The SA/ILS fitness records reproduced the earlier experiments exactly. ACO has the lowest mean training fitness on the medium instance, while all three baselines have lower training and test fitness on the large instance. Corrected tests support these contrasts under the stated seed-level comparisons; the smaller-instance findings are mixed. Construction components, development sensitivity, and convergence diagnostics are reported alongside final-fitness statistics. The experiments evaluate offline scalarized baselines for the proposed multiobjective online scheduler; the full scheduler is not implemented here.
+\end{abstract}
+\begin{IEEEkeywords}underwater optical wireless sensor networks, link scheduling, ant colony optimization, genetic algorithm, simulated annealing, iterated local search, descriptive statistics\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+\label{sec:intro}
+%=====================================================================
+Oceans and coastal waters are monitored for environmental sensing, offshore infrastructure inspection, and security applications. Underwater sensor networks traditionally use acoustic communication for longer-range connectivity. Underwater optical wireless communication (UOWC) offers higher data rates and lower latency over shorter distances, but absorption, scattering, and transmitter--receiver misalignment constrain the links. These channel and networking challenges motivate optical scheduling that accounts for uncertainty, interference, and energy use \cite{saeed2019survey}.
+
+A recent line of work addresses adaptive topology control for UOWSNs, deciding which links exist, through ME-FEM, a mobility-aware, energy-efficient flexibility model, and ME-FEM-DRL, a graph-based actor--critic learner \cite{base2025}; the authors list online resource scheduling under uncertain environments as future work. Topology control, however, does not decide \emph{which links transmit in which time slot}. Because optical links are narrow and directional, whether two links interfere depends on node positions, beam orientation, and water clarity. Those quantities vary with currents, turbidity, and node drift, so the interference structure is not fixed. A schedule that is conflict-free under the nominal conditions may suffer collisions or outages under another plausible scenario, and a schedule that maximizes throughput typically drains the energy of a few critical relay nodes. The scheduling layer therefore involves three competing goals---expected delivered weighted throughput, communication energy, and tail outage risk---and no single schedule is best for all of them.
+
+\textbf{Significance.} Under a pairwise conflict-graph model, selecting the best simultaneous transmissions in one slot is a maximum-weight independent set problem. The unweighted special case is equivalent to maximum clique in the complement graph, whose decision version is NP-complete \cite{karp1972}. Thus the general graph-based scheduling formulation considered here is NP-hard. This motivates heuristics with bounded computational budgets; exact methods remain useful references on tractable instances.
+
+Fan et al.\ study optical link scheduling with a physical interference model \cite{mls_uown}, whereas Chi et al.\ address energy-aware topology control \cite{base2025}. The present scheduling layer starts from candidate links and assigns transmissions to slots. Its main difficulty is to exploit spatial reuse while respecting node and battery limits under uncertain availability and interference. Scenario averages represent delivered service, and tail outage loss penalizes poor outcomes. Metaheuristics provide feasible solutions within a bounded search effort; exact solvers remain useful references where tractable.
+
+\textbf{Scope.} The proposed MO-SCAR-LNS scheduler motivates the formulation and literature review. The experiments in this report are offline snapshot optimizations using SA, ILS, GA, and ACO with fixed weights $(0.4,0.3,0.3)$. They do not evaluate a Pareto archive, online schedule updates, or the proposed full large-neighborhood scheduler. The model and fitness precede the algorithm designs, experimental protocol, and results.
+
+%=====================================================================
+\section{Background}
+\label{sec:background}
+%=====================================================================
+
+\subsection{Underwater Optical Channels}
+Optical power in water decays through absorption and scattering, usually summarized by an extinction coefficient $c(\lambda)=a(\lambda)+b(\lambda)$, where $a$ and $b$ are the absorption and scattering coefficients. For a link of length $d$, the Beer--Lambert law gives the received power as
+\begin{equation}
+P_r = P_t\, G_{\text{geo}}(d,\theta)\, e^{-c(\lambda)\,d},
+\label{eq:beer}
+\end{equation}
+where $P_t$ is the transmit power and $G_{\text{geo}}$ collects geometric loss and pointing error as a function of range and misalignment angle $\theta$. Ambient light adds noise, and node drift and beam misalignment vary the geometric term; the base paper's static attenuation and motion-sensitive channel components provide the settings used in the proposed simulator \cite{base2025}. The practical consequence is that links are short, directional, and sensitive to water conditions, so the set of feasible and interfering links is time-varying \cite{saeed2019survey}.
+
+\subsection{Conflict Graphs and Link Scheduling}
+Let $V$ be the set of sensor nodes and $E$ the set of candidate links produced by topology control. In our model, a \emph{conflict graph} $\mathcal{C}=(E,F)$ has one vertex per candidate optical link. A pair is connected when the links cannot share a slot because of node sharing, half-duplex operation, or the adopted pairwise interference rule. A set of simultaneously active links is an independent set. This pairwise model simplifies physical interference: unlike an aggregate SINR model such as that used in \cite{mls_uown}, it need not capture the sum of several individually weak interferers. For a general conflict graph, maximizing total scheduled weight contains maximum independent set as a special case \cite{karp1972}.
+
+For a frame of $H$ slots, a schedule is represented by slot sets $(A_1,\ldots,A_H)$, where $A_t\subseteq E$ contains the active links in slot $t$. Each $A_t$ must satisfy the adopted feasibility rules. A link may appear in several different slots up to its demand limit. This is the repeated-transmission representation used in Sections~\ref{sec:formulation} and~\ref{sec:repr}.
+
+\subsection{Scenario-Dependent Conflicts and Risk}
+Because environmental conditions change availability and interference, we evaluate schedules over sampled scenarios $\Omega=\{\omega_1,\dots,\omega_S\}$. Each scenario has its own conflict graph $\mathcal{C}_\omega$. We approximate expected throughput by the scenario average. A finite training set may not represent all future conditions, so final schedules are also evaluated on an independent test set. Tail risk is measured using the conditional value-at-risk (CVaR) of a loss $L$ at level $\alpha$,
+\begin{equation}
+\mathrm{CVaR}_\alpha(L)=\min_{\eta\in\mathbb{R}}\; \eta+\frac{1}{1-\alpha}\,\mathbb{E}\big[(L-\eta)^+\big],
+\label{eq:cvar}
+\end{equation}
+which is a coherent risk measure with a linear-programming representation \cite{rockafellar2000cvar}. The conflict-frequency threshold excludes frequently conflicting pairs from sharing a slot; it does not impose a joint chance constraint on the success of the whole schedule.
+
+\subsection{Multiobjective Optimization}
+Consider a problem $\min_{x\in X} \mathbf{f}(x)=(f_1(x),f_2(x),f_3(x))$, where $f_1$ is the negative expected delivered weighted throughput (maximized in the proposal), $f_2$ the communication energy, and $f_3$ the tail outage risk (e.g., CVaR of outage loss). A solution $x$ \emph{dominates} $y$, written $x\prec y$, if $f_i(x)\le f_i(y)$ for all $i$ with strict inequality for at least one. The Pareto set is the set of nondominated solutions, and its image is the Pareto front. Quality of an approximation set $A$ is commonly measured by the hypervolume, i.e., the measure of the objective-space region dominated by $A$ and bounded by a reference point $\mathbf{r}$:
+\begin{equation}
+\mathrm{HV}(A,\mathbf{r})=\lambda\Big(\bigcup_{a\in A}\{\mathbf{z}: \mathbf{f}(a)\le \mathbf{z}\le \mathbf{r}\}\Big),
+\label{eq:hv}
+\end{equation}
+where $\lambda$ is the Lebesgue measure. Hypervolume depends on the reference point and objective scaling; here it is a design option for the proposed future archive, not an evaluated performance measure. The reviewed evolutionary algorithms handle objectives through dominance and diversity (NSGA-II and SPEA2) \cite{deb2002nsga2,zitzler2001spea2} or decomposition into scalar subproblems (MOEA/D) \cite{zhang2007moead}.
+
+\subsection{Single-Solution Metaheuristics}
+Single-solution (trajectory) metaheuristics improve a current solution through neighborhood moves. \emph{Simulated annealing} (SA) accepts improving neighbors and accepts a worsening move with probability $e^{-\Delta/T}$, where $\Delta$ is the increase in cost and $T$ decreases during the run \cite{kirkpatrick1983}. \emph{Iterated local search} (ILS) combines local improvement, a perturbation, and an acceptance rule to explore different regions \cite{lourenco2003}. The key design choices here are the representation, neighborhood, scalar fitness, temperature schedule, perturbation strength, and stopping budget.
+
+\subsection{Genetic Algorithms}
+A genetic algorithm maintains a population of candidate solutions and repeatedly selects parents, recombines their chromosomes, and mutates offspring \cite{holland1975,goldberg1989}. Selection favors lower cost in a minimization problem; crossover combines parts of two schedules; mutation introduces local changes. Elitism retains the strongest solutions between generations. For this scheduling problem, whole-slot genes and feasibility repair allow population search with the same scalar objective used by SA and ILS. The implemented design is specified in Section~\ref{sec:gadesign}.
+
+\subsection{Design Elements of a Metaheuristic}
+The approaches reviewed in Section~\ref{sec:related} are compared through a common set of design elements, which are introduced here. The \emph{solution representation} encodes a schedule, for example as the binary link--slot matrix $x$ allowing repeated transmissions. The \emph{fitness or objective function} turns objective values into a selection signal: a scalar cost, a dominance rank with a diversity measure, or a scalarized value for a weight vector. \emph{Search operators} generate new solutions: recombination and mutation in evolutionary algorithms, destroy-and-repair moves in LNS, and neighborhood moves in local search. \emph{Algorithm parameters} include population or archive size, operator rates, and acceptance or cooling settings. A \emph{stopping criterion} bounds the run by generations, evaluations, iterations, or wall-clock time. Finally, \emph{other design choices} such as the archive rule, diversity mechanism, and acceptance criterion strongly influence the quality of the returned Pareto set. For constrained problems like scheduling, an additional choice is whether infeasible solutions are repaired, penalized, or avoided by construction.
+
+\subsection{Large Neighborhood Search}
+Large neighborhood search (LNS) repeatedly removes part of a solution and repairs it. Adaptive LNS (ALNS) selects destroy and repair operators according to weights updated from their observed success, and can use an annealing acceptance rule \cite{ropke2006alns}. For the proposed future scheduler, related removal could target links that interact through conflicts or shared scenarios. Repair could use a feasible greedy insertion or an exact solver restricted to a small neighborhood. Exact repair is a proposed extension and is not implemented in the present SA/ILS/GA experiments.
+
+\subsection{Adaptive Operator Selection and Dynamic Environments}
+ALNS provides a concrete example of adapting operator probabilities using accumulated performance scores \cite{ropke2006alns}. For the proposed MO-SCAR-LNS design, a possible alternative is to reward improvements to a nondominated archive. Such rewards would need scaling because improvements can shrink as the archive fills. Reusing a previous feasible schedule after a topology change is another proposed extension. Neither archive-based credit nor sequential warm starts are evaluated here.
+
+%=====================================================================
+\section{Related Work}
+\label{sec:related}
+%=====================================================================
+\subsection{Scope and Selection of Approaches}
+This review examines five foundational formulations that supply complementary design choices: Pareto-dominance evolutionary search (NSGA-II \cite{deb2002nsga2} and SPEA2 \cite{zitzler2001spea2}), decomposition-based search (MOEA/D \cite{zhang2007moead}), adaptive destroy-and-repair search (ALNS \cite{ropke2006alns}), and multiobjective genetic local search (MOGLS \cite{jaszkiewicz2002mogls}). It is a focused comparison of these formulations, rather than an exhaustive search establishing the novelty of the proposed scheduler.
+
+\textbf{Comparison criteria.} Each approach is compared on: (A1) solution representation, (A2) fitness or objective handling, (A3) search operators, (A4) key algorithm parameters, (A5) stopping criterion, (A6) other design choices (archive and diversity mechanism, acceptance rule, local search), (A7) strengths, and (A8) limitations for conflict-graph scheduling. The representation and parameter entries describe the setup in the original paper, and the ``scheduling instantiation'' notes, such as a slot-assignment vector $\sigma\in\{0,\dots,T\}^{|E|}$, are our own indicative interpretation.
+
+\subsection{Pareto-Dominance Evolutionary Algorithm}
+\textbf{NSGA-II} \cite{deb2002nsga2} evolves a population of $N$ individuals. Offspring are created by binary tournament selection using a crowded-comparison operator, followed by crossover and mutation (simulated binary crossover and polynomial mutation for real-coded problems; problem-specific operators for combinatorial ones). The parent and offspring populations are merged, ranked by fast non-dominated sorting into fronts, and truncated front by front, with ties inside the last front broken by crowding distance. Fitness is thus the pair (front rank, crowding distance), and the complexity per generation is $O(MN^2)$ for $M$ objectives. The main parameters are the population size, crossover probability, and mutation probability, and the algorithm is typically run for a fixed number of generations. NSGA-II is the standard EMO baseline, but its operators are generic: a crossover of two slot-assignment vectors easily produces conflicting links, which then require repair, and crowding distance degrades as the number of objectives grows.
+
+\textbf{SPEA2} \cite{zitzler2001spea2} adds an external archive of fixed size $\bar{N}$. Each individual $i$ receives a fitness $F(i)=R(i)+D(i)$, where the raw fitness $R(i)$ sums the strengths of the individuals dominating it and the density term $D(i)$ is based on the distance to the $k$-th nearest neighbor (with $k=\sqrt{N+\bar N}$). Environmental selection copies all nondominated individuals into the archive; if the archive overflows, the individual with the smallest distance to a neighbor is removed iteratively (truncation), and if it underflows the best dominated individuals fill it. Mating selection is a binary tournament on the archive, followed by crossover and mutation, and the run ends after a maximum number of generations. The explicit archive and truncation operator are directly relevant to the bounded Pareto archive of MO-SCAR-LNS, but the nearest-neighbor density estimate has quadratic cost in the combined population size and the operators remain generic.
+
+\subsection{Decomposition-Based Evolutionary Algorithm}
+\textbf{MOEA/D} \cite{zhang2007moead} decomposes the problem into $N$ scalar subproblems defined by weight vectors, using a weighted-sum or Tchebycheff aggregation $g(x\mid \mathbf{w},\mathbf{z}^*)=\max_i w_i |f_i(x)-z_i^*|$. Each subproblem has a neighborhood of its $T$ closest weight vectors; offspring are produced by recombining solutions from the neighborhood, and each new solution may replace up to $n_r$ neighbors if it improves their scalar value. An external population stores the nondominated solutions found, and the algorithm stops after a maximum number of generations or evaluations. Each subproblem keeps one solution, so diversity is controlled by the weight-vector distribution, and the cost per generation is low. Performance depends on the weight vectors matching the shape of the Pareto front, which is difficult to guarantee for discontinuous fronts typical of discrete scheduling problems. It is a strong baseline that should accompany NSGA-II in comparisons.
+
+\subsection{Adaptive Large Neighborhood Search}
+\textbf{ALNS} \cite{ropke2006alns} is a single-objective destroy-and-repair metaheuristic. A solution is a complete feasible solution (routes in the original pickup-and-delivery application; in our setting, a feasible slot assignment). In each iteration a destroy operator (random, worst, and related removal) removes $q$ elements, with $q$ drawn from a range proportional to problem size, and a repair operator (greedy and regret-$k$ insertion) reinserts them. The new solution is accepted by a simulated-annealing criterion with a geometric cooling schedule. Operator $j$ is chosen by roulette-wheel with probability proportional to its weight $\pi_j$, and weights are updated at the end of each segment of iterations as $\pi_j\leftarrow(1-\rho)\pi_j+\rho\,\theta_j/u_j$, where $\theta_j$ accumulates scores for finding a new best solution, an improving solution, or an accepted worsening solution, and $u_j$ is the number of uses. Parameters are the segment length, score values, reaction factor $\rho$, initial temperature, cooling rate, and destruction degree. The stopping criterion is a fixed number of iterations. ALNS is a natural source of destroy/repair design, in particular relatedness-based removal, which maps to removing conflict-interacting links together. However, it optimizes a single scalar objective and keeps one incumbent, so a Pareto set must be obtained by scalarization with repeated runs or by extending the method with an archive.
+
+\subsection{Multiobjective Genetic Local Search}
+\textbf{MOGLS} \cite{jaszkiewicz2002mogls} combines population-based recombination with local search. In each iteration a random weight vector is drawn, a temporary population holds the $K$ best solutions from the current set under the corresponding scalarizing function (weighted Tchebycheff or weighted sum), two of them are recombined, and the offspring is improved by local search on the same scalarizing function. Improved solutions that are nondominated update an archive of potentially Pareto-optimal solutions. Solutions are problem-specific (permutations for TSP, binary vectors for knapsack in the original study). Key parameters are the size of the initial population, $K$, and the local search type, and the run ends after a fixed number of iterations or time. The paper reports advantages over earlier multiobjective methods on knapsack and TSP instances. The approach underlines that problem-specific neighborhood moves, not the population mechanism alone, drive performance, which motivates our problem-specific scheduling moves. Its limitations are the need to design a scalarized local search for each problem and the dependence of coverage on the random weight sampling.
+
+\subsection{Systematic Comparison}
+Table~\ref{tab:design} compares the technical setups of the five approaches along criteria A1--A6, and Table~\ref{tab:strengths} summarizes strengths and limitations (A7--A8) with respect to conflict-graph link scheduling. The entries describe the original published algorithms; the ``scheduling instantiation'' notes are our own interpretation and should be treated as design suggestions.
+
+\begin{table*}[!t]
+\caption{Comparison of technical setups of the surveyed approaches (original algorithms; instantiation to scheduling is indicative).}
+\label{tab:design}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{L{1.35cm} L{2.8cm} L{2.8cm} L{2.8cm} L{2.8cm} L{3.0cm}}
+\toprule
+\textbf{Attribute} & \textbf{NSGA-II \cite{deb2002nsga2}} & \textbf{SPEA2 \cite{zitzler2001spea2}} & \textbf{MOEA/D \cite{zhang2007moead}} & \textbf{ALNS \cite{ropke2006alns}} & \textbf{MOGLS \cite{jaszkiewicz2002mogls}} \\
+\midrule
+A1 Representation & Problem-dependent chromosome (for scheduling: slot-assignment vector) & Problem-dependent chromosome; separate archive of size $\bar N$ & One solution per subproblem; external population of nondominated points & Complete feasible solution (routes; for scheduling: feasible slot assignment) & Problem-specific solution (permutation or binary); archive of potentially Pareto-optimal solutions \\
+A2 Fitness / objectives & Front rank + crowding distance & Strength-based raw fitness + $k$-NN density, $F=R+D$ & Scalar value $g(x\mid\mathbf{w})$ per subproblem (Tchebycheff or weighted sum) & Single scalar cost & Random-weight scalarizing function (Tchebycheff or weighted sum) \\
+A3 Search operators & Tournament selection, crossover, mutation, $(\mu+\lambda)$ elitist merge & Archive tournament, crossover, mutation & Neighborhood mating, crossover/mutation, replacement of up to $n_r$ neighbors & Destroy (random, worst, related) and repair (greedy, regret-$k$) chosen by adaptive weights & Recombination of two solutions from a temporary population, then local search \\
+A4 Key parameters & $N$, crossover and mutation rates & $N$, $\bar N$, $k$, genetic rates & $N$, $T$, $n_r$, weight vectors, aggregation function & Segment length, scores, reaction factor $\rho$, cooling rate, destruction degree & Initial population size, $K$, local search type \\
+A5 Stopping & Fixed generations/evaluations & Fixed generations & Fixed generations/evaluations & Fixed iterations & Fixed iterations or time \\
+A6 Other design choices & Crowding-distance diversity; no external archive & Truncation-based archive update & Weight-vector spread controls diversity; external population & Simulated-annealing acceptance; roulette-wheel operator selection; single incumbent & Archive update by dominance; local search on the same scalarization \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{Strengths and limitations of the surveyed approaches for conflict-graph link scheduling.}
+\label{tab:strengths}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{L{1.35cm} L{2.8cm} L{2.8cm} L{2.8cm} L{2.8cm} L{3.0cm}}
+\toprule
+\textbf{Attribute} & \textbf{NSGA-II} & \textbf{SPEA2} & \textbf{MOEA/D} & \textbf{ALNS} & \textbf{MOGLS} \\
+\midrule
+A7 Strengths & Simple, widely used baseline; good spread in two or three objectives & Explicit bounded archive; good density preservation & Low cost per generation; scalable to more objectives & Strong structure-exploiting moves; adaptive operator choice & Combines recombination with problem-specific local search; competitive on combinatorial problems \\
+A8 Limitations & Generic operators ignore conflict structure; infeasible offspring need repair; crowding weakens with more objectives & Quadratic density computation; same generic operator issue & Weight vectors may mismatch discrete, discontinuous fronts & Single objective and single incumbent; no native Pareto set & Needs a scalarized local search per problem; random weights give uneven coverage \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Similarities.} All five use a population, an archive, or an incumbent solution and, as far as verified, a fixed-budget stopping rule, and all rely on problem-specific operators for good performance on combinatorial problems. NSGA-II, SPEA2, and MOEA/D share a generational structure and differ mainly in selection pressure, while MOGLS and ALNS shift the emphasis toward neighborhood moves.
+
+\textbf{Differences.} The approaches differ in how they obtain a Pareto set (dominance-based ranking, decomposition, scalarization with an archive, or not at all in single-objective ALNS), in the granularity of the search step (whole-chromosome recombination versus partial destroy/repair), and in whether operator quality is learned (only ALNS adapts operator weights). The proposed design combines scenario-aware conflict handling, repair of small destroyed subproblems, and archive-based operator feedback. The five reviewed formulations motivate these choices, but do not establish that this combination is absent from the broader scheduling literature.
+
+\subsection{Positioning of MO-SCAR-LNS}
+\label{sec:implications}
+Taken together, the five references suggest what a scheduler for dynamic UOWSNs should borrow from each. NSGA-II \cite{deb2002nsga2} supplies elitist nondominated selection and crowding distance, while SPEA2 \cite{zitzler2001spea2} supplies an explicit bounded archive and a density-based truncation rule. ALNS \cite{ropke2006alns} supplies destroy-and-repair moves driven by relatedness and adaptive operator weights, and MOGLS \cite{jaszkiewicz2002mogls} shows that coupling an archive with problem-specific local search is effective on multiobjective combinatorial problems. MOEA/D \cite{zhang2007moead} offers a decomposition alternative and serves as a further baseline. MO-SCAR-LNS, the algorithm proposed for this problem, is therefore best understood as a destroy-and-repair instance of archive-based local search whose intended distinguishing features are conflict-aware and scenario-aware operators, an archive-based operator reward, and exact repair of small destroyed neighborhoods. These proposed features have not yet been benchmarked. The comparison concerns the original formulations summarized here; problem-specific extensions can add scenario handling or exact repair. Establishing a broader research gap would require a targeted review of those extensions. In this report, simpler single-solution methods (SA and ILS) and a single-objective genetic algorithm are developed on the scalarized problem as a first step toward that design.
+
+%=====================================================================
+\section{Problem Formulation}
+\label{sec:formulation}
+%=====================================================================
+\subsection{Setting}
+A topology-control stage such as \cite{base2025} supplies a snapshot: node positions, residual energies, and a set of feasible directed optical links $E$, where link $e$ goes from $\mathrm{tx}(e)$ to $\mathrm{rx}(e)$. The scheduling problem decides which links transmit in each of $H$ slots of duration $\tau$. The future channel is uncertain, so it is represented by $S$ equally likely sampled scenarios $\omega\in\Omega$ (using a sample average for expectations). In scenario $\omega$, link $e$ has an availability $a_{\omega,e}\in\{0,1\}$ (0 means outage) and a rate $r_{\omega,e}$, and two links conflict when their beams interfere; $C_\omega(e,e')\in\{0,1\}$ marks such pairs. Each link has a priority weight $w_e$, a nominal rate $\bar r_e$, and a demand that needs at most $n_e$ slots. Each node $u$ has a usable energy budget $B_u$ (residual energy minus a safety threshold), and one slot of transmission on $e$ costs $\varepsilon^{tx}$ J at the transmitter and $\varepsilon^{rx}$ J at the receiver.
+
+\subsection{Decision Variables}
+\begin{equation}
+x_{e,t}\in\{0,1\},\qquad e\in E,\ t\in\{1,\dots,H\},
+\end{equation}
+where $x_{e,t}=1$ if link $e$ transmits in slot $t$. In scenario $\omega$ a scheduled transmission \emph{succeeds}, $s_{e,t,\omega}=1$, if the link is available and no active link in the same slot conflicts with it:
+\begin{equation}
+s_{e,t,\omega}=x_{e,t}\,a_{\omega,e}\prod_{e'\in E\setminus\{e\}}\big(1-C_\omega(e,e')\,x_{e',t}\big).
+\end{equation}
+
+\subsection{Objectives (all minimized)}
+With $D_{e,\omega}=\min\{q_e,\ \tau\, r_{\omega,e}\sum_t s_{e,t,\omega}\}$ the bits delivered on link $e$ (capped by its demand $q_e=n_e\tau\bar r_e$) and $L_\omega=\sum_{e,t}w_e\tau\bar r_e\,x_{e,t}(1-s_{e,t,\omega})$ the weighted volume that was scheduled but lost,
+\begin{align}
+f_1(x)&=-\tfrac1S\textstyle\sum_{\omega}\sum_{e}w_e D_{e,\omega}(x),\\
+f_2(x)&=\textstyle\sum_{e,t}(\varepsilon^{tx}+\varepsilon^{rx})\,x_{e,t} \\
+f_3(x)&=\mathrm{CVaR}_\alpha(L_\omega(x)).
+\end{align}
+Here $f_1$ is the negative expected throughput, $f_2$ the total energy, and $f_3$ the tail outage risk. The conditional value-at-risk \cite{rockafellar2000cvar} averages the worst tail of the loss distribution. For equally likely scenarios and integer $(1-\alpha)S$, it is the mean of the largest $(1-\alpha)S$ losses. Otherwise a boundary loss receives fractional weight. In our training setup, $S=50$ and $\alpha=0.9$, so the tail contains five scenarios.
+
+\subsection{Constraints}
+\begin{enumerate}
+\item[(C1)] \textbf{Node limit (half-duplex):} a node takes part in at most one transmission per slot.
+\item[(C2)] \textbf{Robust conflicts:} two links that conflict in at least a fraction $\theta$ of the scenarios may not share a slot. Pairs below the threshold may be scheduled together and can collide, which $f_1$ and $f_3$ price.
+\item[(C3)] \textbf{Energy:} the energy a node spends on transmitting and receiving does not exceed $B_u$.
+\item[(C4)] \textbf{Demand:} $\sum_t x_{e,t}\le n_e$ for every link.
+\item[(C5)] \textbf{Stability (online only):} at most $\Delta_{\max}$ assignments differ from the previous schedule. It is not exercised in the offline experiments of this report.
+\end{enumerate}
+The problem is $\min_{x}\,(f_1,f_2,f_3)$ subject to (C1)--(C4). In its simplest form (one slot, one scenario, throughput only) it is the Maximum Independent Set problem on the conflict graph, so it is NP-hard \cite{karp1972}.
+
+%=====================================================================
+\section{Candidate Solution Representation}
+\label{sec:repr}
+%=====================================================================
+A candidate solution is stored as the \textbf{set of active links in each slot}, $(A_1,\dots,A_H)$ with $A_t=\{e:x_{e,t}=1\}$, equivalently the sparse form of the binary matrix $x$. Table~\ref{tab:example} gives an example with five links and three slots.
+
+\begin{table}[!h]
+\caption{Example schedule ($H=3$).}
+\label{tab:example}
+\centering
+\footnotesize
+\begin{tabular}{ll}
+\toprule
+Slot & Active links \\
+\midrule
+1 & $e_1,\ e_2,\ e_4$ \\
+2 & $e_3$ \\
+3 & $e_4,\ e_5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This representation is justified by three properties. (i) Each schedule with labelled time slots has a unique matrix encoding. The search space nevertheless contains equivalent solutions: permuting the slot labels preserves feasibility and fitness under this slot-independent model. (ii) The search moves of Section~\ref{sec:method} (add, remove, shift, or replace an assignment) change the encoding directly, so a neighbor differs from its parent in only one to three assignments. (iii) Every stored schedule is \textbf{feasible}: an assignment $(e,t)$ is added only if the node, robust-conflict, energy, and demand checks (C1)--(C4) pass, so the search never handles invalid schedules and the fitness needs no penalty terms. With each schedule the algorithm keeps a few derived values (conflict counters per slot, energy used per node, and the success count of every link in every scenario), so that a move is evaluated in time proportional to the number of scenarios and links rather than by recomputing everything. The same slot-set encoding is used as the chromosome of the genetic algorithm in Section~\ref{sec:gadesign}.
+
+%=====================================================================
+\section{Fitness Function Design and Analysis}
+\label{sec:fitness}
+%=====================================================================
+\subsection{Normalized Objective Vector}
+Each objective is divided by an instance-dependent upper bound so that all lie in $[0,1]$ (smaller is better):
+\begin{align}
+\tilde f_1&=1-\frac{\text{expected weighted throughput}}{\sum_e w_e q_e},\\
+\tilde f_2&=\frac{f_2}{\sum_e(\varepsilon^{tx}+\varepsilon^{rx})n_e},\qquad
+\tilde f_3=\frac{f_3}{\sum_e w_e\tau\bar r_e n_e}.
+\end{align}
+In a multiobjective algorithm, schedules are compared by dominance on $\tilde F=(\tilde f_1,\tilde f_2,\tilde f_3)$ and archive quality by hypervolume.
+
+\subsection{Scalar Fitness for Single-Solution Search}
+SA and ILS keep one current solution, so they need a single number. We use a weighted sum of the normalized objectives:
+\begin{equation}
+F(x)=\lambda_1\tilde f_1(x)+\lambda_2\tilde f_2(x)+\lambda_3\tilde f_3(x),\quad \lambda=(0.4,0.3,0.3).
+\label{eq:F}
+\end{equation}
+The weights express a preference for throughput while keeping energy and tail risk important, and a run of SA or ILS returns one trade-off point. The weighted sum responds to a change in any positively weighted objective, provided the weighted changes do not cancel. In contrast, a max-based scalarization can remain unchanged when a nonmaximal term improves. Neither formulation guarantees a change after every move: for example, a slot shift can leave energy unchanged. A fixed weighted sum returns one compromise and cannot recover unsupported Pareto-optimal points, even if its weights are varied. GA uses the same objective definition as SA and ILS, so final fitness values are comparable; the search-counter conventions are specified separately in Section~\ref{sec:setup}.
+
+\subsection{Rationale, Advantages, and Limitations}
+\emph{Rationale.} The three terms are the quantities a network operator trades off: delivered data, battery use, and reliability. CVaR targets rare but costly outages that the mean would hide, and normalization makes the terms commensurable.
+
+\emph{Advantages.} Candidate schedules are feasible whenever their fitness is evaluated. SA and ILS preserve feasibility through their moves; GA can create transient global violations during crossover and removes them by repair before evaluation. A move can be re-evaluated quickly because only the neighbors of the changed link in one slot are affected. Risk is measured explicitly and not only on average.
+
+\emph{Limitations.} (i) With few scenarios the tail estimate is noisy: for $S=50$ and $\alpha=0.9$, CVaR is the mean of the 5 worst scenarios, so the search can fit those particular samples. (ii) CVaR ignores improvements outside the worst scenarios. For losses $(0,2,3,5,10)$ and a tail of two scenarios, CVaR is $7.5$, and lowering the loss $3$ to $0$ leaves it unchanged, so such moves give no signal. (iii) All objectives depend strongly on how many links are active, and the empty schedule (zero energy and loss) is Pareto-optimal. (iv) Total energy does not discourage draining a few nodes; only the hard budget (C3) does. (v) The weights $\lambda$ are a subjective choice.
+
+\emph{Impact on the search.} Incremental updates reduce the cost of evaluating local changes. The discrete moves and unchanged CVaR values can create plateaus, motivating an acceptance rule that permits equal or worsening moves. This motivation does not establish superiority over strict descent, which was not benchmarked. Results must be judged on unseen scenarios, because the fitness on the training scenarios can differ from that on unseen ones.
+
+%=====================================================================
+\section{Methodology: SA and ILS}
+\label{sec:method}
+%=====================================================================
+\subsection{Choice of Single-Solution Metaheuristic}
+SA was selected because its sampled-neighbor acceptance rule fits the existing feasible moves and incremental evaluator. ILS reuses SA as an embedded improvement procedure. Tabu search is another valid option and can restrict its neighborhood examination through candidate lists or sampling \cite{glover1993guide}; exhaustive examination is not required. TS was not evaluated, so the experiments support no conclusion about its relative performance.
+
+\subsection{Tweaking Mechanism}
+A neighbor is produced from the current schedule by one of four moves, chosen at random with the probabilities shown:
+\begin{itemize}
+\item \textbf{Add} (0.25): insert a random link into a random slot where it is feasible.
+\item \textbf{Remove} (0.15): delete a random active assignment.
+\item \textbf{Shift} (0.25): move an active assignment to another random slot, if feasible there.
+\item \textbf{Replace} (0.35): pick a link and slot and evict the (at most two) active links that block it in that slot, then insert the link, if energy allows.
+\end{itemize}
+Add and Remove change the number of transmissions, Shift keeps it and rearranges slots, and Replace swaps conflicting links, which is the move that lets the search cross from one independent set to a different one. All moves keep the schedule feasible; a proposal that cannot be completed is redrawn (up to 50 times). SA counts one neighborhood iteration after the retry procedure, including an iteration in which no feasible proposal is found. A completed move changes at most three assignments. This locality motivates incremental evaluation, but does not establish that the discrete fitness landscape is smooth.
+
+\subsection{Simulated Annealing}
+SA \cite{kirkpatrick1983} starts from a random maximal feasible schedule. At step $k$ it draws a neighbor $x'$, computes $\Delta=F(x')-F(x)$, and accepts it if $\Delta\le0$ or, otherwise, with probability $e^{-\Delta/T_k}$ (the annealing acceptance rule). The temperature falls geometrically with the neighborhood-iteration counter,
+\begin{equation}
+T_k=T_0\,(T_{end}/T_0)^{k/(B-1)}.
+\end{equation}
+The run stops after $B=20{,}000$ neighborhood iterations and returns the best schedule found. The initial temperature $T_0=0.002$ is about twice the mean uphill change of $F$ for random moves ($\approx0.00095$, measured on a development instance), so early on most uphill moves are accepted with substantial probability, and $T_{end}=10^{-5}$ makes the end of the run nearly greedy.
+
+\subsection{Iterated Local Search}
+ILS \cite{lourenco2003} repeats three steps: local search improves a solution, a perturbation (kick) moves away from it, and an acceptance rule decides which locally improved solution to continue from. Our ILS extends the SA above:
+\begin{enumerate}
+\item \textbf{Local search:} a short SA run with the same moves and $F$, with a low temperature range $T_{0}^{ls}=0.0003$ to $10^{-5}$ and $B/m$ neighborhood iterations ($m=5$ cycles of 4000 iterations).
+\item \textbf{Perturbation:} every active assignment is dropped with probability $0.3$, and random feasible assignments are inserted to refill the schedule. This perturbs several assignments, although the subsequent local search can revisit the pre-perturbation solution.
+\item \textbf{Acceptance:} the new locally improved solution replaces the current one if its fitness is better or equal; the best solution found is returned.
+\end{enumerate}
+SA and ILS use the same total number of neighborhood iterations. Their comparison tests the selected long anneal against the selected low-temperature cycles and perturbations; it does not isolate temperature, restarts, and perturbation effects.
+
+\subsection{Parameter Selection}
+Parameters were chosen on a separate development instance (30 nodes, seed 999, not used in the final experiments) with 5 pilot runs per setting and a search-counter limit of 6000. For SA, $T_0\in\{0.0005,0.002,0.008\}$ and $T_{end}\in\{10^{-5},10^{-4}\}$ were tried and gave mean fitness within $0.0014$ of each other; $(0.002,10^{-5})$ was kept. For ILS, $m\in\{5,10,20\}$, $T^{ls}_0\in\{0.0003,0.002\}$, and kick probability $\in\{0.1,0.3\}$ were tried, and $(5,0.0003,0.3)$ had the lowest pilot mean. SA therefore had six candidate settings and ILS twelve, with five pilot runs per setting. GA used a fixed initial configuration without a parameter sweep. The tuning effort was unequal, so the final comparison concerns these selected configurations, rather than the best attainable performance of each method.
+
+%=====================================================================
+\section{Genetic Algorithm Design}
+\label{sec:gadesign}
+The genetic algorithm (GA) searches the scalarized scheduling problem \cite{holland1975,goldberg1989}. The network model, constraints, scenarios, objective definitions, and weights are unchanged. The GA is a population search for one scalar compromise; it does not compute a Pareto front.
+
+\subsection{Fitness Function}
+Every feasible chromosome is evaluated by the same minimization fitness used by SA and ILS:
+\begin{equation}
+\begin{aligned}
+ F(x)={}&0.4\left(1-\frac{\mathbb{E}_{\Omega}[\sum_e w_e D_{e,\omega}]}{\sum_e w_eq_e}\right)\\
+ &+0.3\frac{\sum_{e,t}11x_{e,t}}{\sum_e11n_e}
+ +0.3\frac{\widehat{\mathrm{CVaR}}_{0.9}(L)}{\sum_e w_e\tau\bar r_en_e}.
+\end{aligned}
+\end{equation}
+The expectation is the mean of 50 training scenarios. CVaR is the mean of the five largest training losses (ten on the 100 test scenarios). Lower fitness is better. There is no infeasibility penalty: initialization, repair, and mutation maintain (C1)--(C4). Test scenarios are never used for parent selection or tuning. The empty chromosome gives $F=0.4$, a useful reference for checking whether service offsets its energy and outage costs.
+
+\subsection{Chromosome Representation}
+A chromosome is $(A_1,\ldots,A_{10})$, with one gene per time slot. Gene $A_t$ is an entire conflict-free set of active directed links, stored as column $x_{:,t}$ of an $|E|\times10$ Boolean matrix. The chromosome therefore contains 440, 820, or 1520 binary entries on the small, medium, or large instance. Its genes are slot plans, rather than individual link decisions for crossover purposes. For example, the schedule in Table~\ref{tab:example} encodes the three genes $\{e_1,e_2,e_4\}$, $\{e_3\}$, and $\{e_4,e_5\}$. Repeated activation of a link in different genes is allowed up to its demand cap.
+
+\subsection{Initialization and Parent Selection}
+Each of 40 individuals starts as a random maximal feasible schedule using the existing constructor. For that individual, draw a retention probability $p\sim U(0.3,1)$ and independently delete each active assignment with probability $1-p$. This thinning provides different schedule densities, important because the scalar objective rewards energy savings as well as service.
+
+The final experiments use tournament selection: sample three distinct individuals uniformly, and choose the one with minimum $F$. Two tournaments independently select the two parents; the same individual can win both. This strategy handles minimization directly and does not require an arbitrary transformation of the fitness scale \cite{goldberg1991selection}. Linear-rank and transformed-fitness roulette selection are available in the code and were checked for correctness, but were not benchmarked as additional experiments.
+
+\subsection{Crossover and Repair}
+With probability $p_c=0.9$ per offspring, apply slot-wise uniform crossover. Begin with a copy of parent 1, and independently replace each of its slot genes by the corresponding gene of parent 2 with probability $0.5$. Otherwise retain the clone before mutation. Whole-gene inheritance preserves half-duplex and robust-conflict feasibility inside each slot. It can violate global link-demand or node-energy limits, because individually valid genes may be incompatible across slots.
+
+After every replaced gene, find links above their demand caps and nodes above their energy budgets. Among assignments in that new gene touching an over-budget node or an over-demand link, remove one uniformly at random and repeat until feasible. The schedule was globally feasible immediately before the replacement; thus removing all newly inserted assignments would restore feasibility. The deletion-only repair terminates and cannot create a slot conflict. It may discard valuable transmissions and bias recombination toward sparser schedules. This is a heuristic feasibility repair, with no exact optimization or local improvement embedded in it.
+
+\subsection{Mutation and Replacement}
+Draw $K\sim\mathrm{Binomial}(H,p_m)$ with $H=10$ and $p_m=0.1$. Apply $K$ independent calls to the existing neighborhood operator: Add with probability 0.25, Remove 0.15, Shift 0.25, or Replace 0.35. Thus $\mathbb{E}[K]=1$ edit attempt per offspring and $P(K=0)=0.9^{10}\approx0.349$. Although implemented through a binomial count with parameter $p_m$, this is not a per-bit flip rate, nor does it mutate a selected gene independently: each call chooses its own slot. An edit attempt that cannot be completed feasibly is a no-op and is not repeatedly redrawn in GA. GA therefore differs from SA's retry loop in how unsuccessful edit attempts are handled.
+
+The two best parents survive unchanged (elitism). Generate 38 offspring to restore a population of 40, without deduplication; a clone or no-op child still consumes a candidate evaluation. The run stops at a counter of 20,000, including all 40 initialization evaluations. There are 525 complete offspring generations and a final partial generation of ten offspring. The returned solution is the best seen anywhere in the run. The final population contains the two elites and these ten offspring. Population-moment and diversity plots omit this shortened generation so that their population sizes remain comparable; final fitness statistics include its solutions.
+
+\begin{table}[!t]
+\caption{Fixed GA configuration used in all final runs.}
+\label{tab:ga_parameters}
+\centering\footnotesize
+\begin{tabular}{ll}\toprule
+Parameter & Value \\\midrule
+Population / elite survivors & 40 / 2 \\
+Selection & Tournament, size 3 \\
+Crossover / rate & Whole-slot uniform / 0.9 \\
+Slot inheritance probability & 0.5 from parent 2 \\
+Mutation count & $K\sim\mathrm{Binomial}(10,0.1)$ \\
+Replacement & Generational, with elitism \\
+Stopping counter & 20,000 candidates \\
+Replicates per instance & 30, seeds $3000+r$ \\
+Logging & Best-so-far every 200 candidates \\\bottomrule
+\end{tabular}
+\end{table}
+These settings are a fixed initial configuration selected before inspecting the final runs, not the outcome of a parameter sweep. A one-point crossover and two alternative selection modes were validated as implementation options only. No tuning-performance claims are made for them.
+
+\begin{figure}[!t]
+\footnotesize
+\begin{enumerate}
+\item Initialize, thin, and evaluate 40 feasible chromosomes; set counter $b=40$ and retain the best.
+\item While $b<20000$, copy the two elites into the next population.
+\item Generate $\min(38,20000-b)$ children. For each: select parents by tournaments; clone parent 1; apply whole-slot crossover with probability 0.9, repairing every changed slot; apply $K\sim\mathrm{Binomial}(10,0.1)$ edit attempts; evaluate, increment $b$, and update the best.
+\item Replace the population and record generation statistics. Repeat from step 2, then return the global best schedule.
+\end{enumerate}
+\caption{Pseudocode of the feasible slot-set GA.}
+\end{figure}
+
+
+\section{Ant Colony Optimization Design}
+\label{sec:aco_design}
+Ant Colony Optimization (ACO) constructs solutions probabilistically and reinforces useful components through pheromone feedback \cite{dorigo1996ant}. Here a constructive component-based variant is used, with bounded trails and best-ant reinforcement inspired by MAX--MIN Ant System \cite{stuetzle2000mmas}. It is a problem-specific implementation, not a replication of either original algorithm. No SA, local search, crossover, or mutation is embedded in ACO.
+
+\subsection{Fitness Function Design}
+ACO minimizes exactly the scalar fitness in (\ref{eq:F}):
+\begin{equation}
+ F(x)=0.4\tilde f_1(x)+0.3\tilde f_2(x)+0.3\tilde f_3(x).
+\end{equation}
+The terms are normalized expected weighted-throughput shortfall, communication energy, and CVaR outage loss, with the same denominators, $50$ training scenarios, $\alpha=0.9$, and hard constraints as before. The independent $100$-scenario test set is used only after the final schedule is selected. Every fitness-evaluated ant is feasible, so the objective has no penalty term. Lower $F$ is better, and the empty schedule remains a feasible reference with $F=0.4$.
+
+\subsection{Components Used to Form a Solution}
+Each ant starts with an empty $|E|\times H$ schedule and visits all directed links in a fresh random permutation. It selects components from two finite sets:
+\begin{align}
+\mathcal C_{count}&=\{c_{e,k}:e\in E,\ k=0,\ldots,n_e\},\\
+\mathcal C_{slot}&=\{s_{e,t}:e\in E,\ t=1,\ldots,H\}.
+\end{align}
+Component $c_{e,k}$ means scheduling link $e$ in $k$ slots; $c_{e,0}$ explicitly permits no service on that link. Component $s_{e,t}$ activates $e$ in slot $t$. A complete ant has one count choice for every link and exactly $k$ distinct slot components for a link with count $k$. The two component types share the same final matrix representation as SA, ILS, and GA.
+
+At a link visit, let $T_e$ be the currently unblocked slots and let $R_u$ be residual node energy. The feasible count cap is
+\begin{equation}
+ M_e=\min\left(n_e,|T_e|,\left\lfloor R_{tx(e)}/10\right\rfloor,
+ \left\lfloor R_{rx(e)}/1\right\rfloor\right).
+\end{equation}
+The ant chooses $k\in\{0,\ldots,M_e\}$, then samples $k$ distinct slots from $T_e$. Selected slots block node-sharing and robust-conflicting links in those slots, and residual energies decrease by $10k$ J and $k$ J. This construction enforces the demand cap, half-duplex operation, robust conflicts, and node budgets without repair. If no activation is feasible, $k=0$ is forced. Slot permutations remain equivalent under the model; the random link order is not itself learned.
+
+For example, choosing $c_{e_4,2}$ and $s_{e_4,1},s_{e_4,3}$ schedules link $e_4$ twice, in slots 1 and 3. If another link sharing its transmitter is visited later, those two slots are no longer available to that link. Choosing $c_{e,0}$ contributes no transmission but is still a count component that can receive reinforcement.
+
+\subsection{Heuristic and Transition Probabilities}
+Let $x^{(e)}$ activate only link $e$ in one slot. Its isolated improvement over the empty schedule is
+\begin{equation}
+ g_e=F(\mathbf0)-F(x^{(e)}).
+\end{equation}
+This value is computed analytically from training scenarios: its throughput contribution uses $\mathbb E[\min(q_e,\tau r_{\omega,e})]$, its energy is 11 J, and its tail loss uses failed availability. Thus the demand cap is respected even in the heuristic. Define $s=\max(\operatorname{median}_e|g_e|,10^{-12})$ and
+\begin{equation}
+ \eta_{e,k}=\exp\big[\operatorname{clip}(kg_e/s,-6,6)\big].
+\end{equation}
+The heuristic is positive for every count and favors repeated isolated beneficial transmissions. It is a surrogate: it does not account for newly introduced residual interference or all nonlinear demand saturation in a multi-link schedule. Completed ants are always evaluated with the full objective.
+
+Let $\phi_{e,k}$ and $\psi_{e,t}$ denote count and slot pheromones. To distinguish the pheromone exponent from the CVaR level, write it as $\alpha_p$. Feasible count choices have probability
+\begin{equation}
+ p(k\mid e)=\frac{\phi_{e,k}^{\alpha_p}\eta_{e,k}^{\beta}}
+ {\sum_{j=0}^{M_e}\phi_{e,j}^{\alpha_p}\eta_{e,j}^{\beta}}.
+\end{equation}
+Conditional on $k>0$, distinct feasible slots are sampled without replacement with weights $\psi_{e,t}^{\alpha_p}$. There is no separate slot heuristic because physical slot roles are identical in the snapshot model. Count zero is essential: forcing maximal schedules would reproduce the energy/risk weakness of the throughput-ordered greedy baseline.
+
+\subsection{Pheromone Update and Stopping Rule}
+All trails start at 1. After each colony of $m$ completed ants, choose the colony-best ant for reinforcement, except every fifth iteration, when the global best is used. For either trail table $z$, apply
+\begin{equation}
+ z_c\leftarrow\operatorname{clip}\left((1-\rho)z_c+
+ \frac{Q\,\mathbf1[c\in x^d]}{F(x^d)+10^{-12}},\ 0.05,\ 5\right),
+\end{equation}
+where $x^d$ is the chosen deposit ant and $Q=1$. Count components include zero choices; slot components include only active assignments. Lower-cost ants therefore deposit more pheromone. Positive lower bounds preserve nonzero probabilities for feasible choices, but do not guarantee useful exploration within a finite budget. No restart or local pheromone update is used.
+
+Each completed ant counts as one candidate, including duplicate schedules. A final run stops after 20,000 ants and returns the best seen. The colony-best fitness can worsen between iterations because a new colony is constructed from scratch; global best-so-far cannot worsen. Pheromone updates and analytical heuristic initialization are outside the candidate counter. Fitness is evaluated with sparse conflict multiplication equivalent to the original model; this changes evaluation implementation, not the objective or feasibility rules. It does not create a controlled equal-time benchmark against the earlier algorithms.
+
+\subsection{Parameter Settings and Development Selection}
+A separate 30-node development instance (seed 999) was used, with five optimizer seeds $5000+r$ per setting and 6000 completed ants per run. The base was $(m,\alpha_p,\beta,\rho)=(20,1,2,0.1)$. Ten one-factor-at-a-time settings varied colony size over $10,20,40$, pheromone exponent over $0.5,1,2$, heuristic exponent over $0,1,2,4$, and evaporation over $0.05,0.1,0.3$, with the base counted once. Trail bounds, initial trails, $Q$, and the five-iteration global reinforcement interval were fixed. No development test-scenario scores or final-instance scores were used to select parameters.
+
+\begin{table}[!t]\caption{ACO development settings: five runs of 6000 ants. Asterisk marks the selected setting.}\label{tab:aco_pilot}
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{aco_pilot_table.tex}}
+\end{table}
+
+Selection minimizes development mean fitness, then sample SD, then the setting label lexicographically for exact ties. The last rule is deterministic bookkeeping and does not establish that a tied configuration is better. The study measures final fitness under the short development budget; it does not isolate parameter interactions or certify an optimal parameter choice. Final outcomes and the development sensitivity plot are reported in Section~\ref{sec:aco_results}.
+
+\section{Experimental Setup}
+\label{sec:setup}
+%=====================================================================
+\subsection{Synthetic Instances}
+No measured sea data were used, and all values below are experimental assumptions based on the base-paper settings \cite{base2025} where available. Nodes are placed uniformly in a $300\times300$ m area; 20\% are floating and drift within a 5 m radius, and the rest are anchored. A directed link is a candidate if its nominal link budget has a margin of at least 1.2. The link budget in scenario $\omega$ is
+\begin{equation}
+\mathrm{SNR}_{\omega,e}=\frac{e^{-c_\omega d_{\omega,e}+c_{ref}R_{ref}}}{\kappa_\omega}\cos^2\delta_{\omega,e},
+\end{equation}
+where $d$ is the link distance after drift, $c_\omega=0.15\,e^{0.25z}$ ($z\sim N(0,1)$) is the extinction coefficient, $c_{ref}=0.15$ per metre, $R_{ref}=60$ m, $\kappa_\omega=1+0.25(\ell_\omega-1500)/1500$ models ambient light $\ell_\omega\sim U(1500,3000)$ lux, and $\delta\sim N(0,10^\circ)$ is the pointing error. A link is available if $\mathrm{SNR}\ge1$ and $|\delta|\le25^\circ$, and its rate is $1\ \text{Mbps}\cdot\min(1,\mathrm{SNR}/2)$. Link $e'$ interferes with link $e$ if the receiver of $e$ lies within 70 m of the transmitter of $e'$ and inside its $60^\circ$ beam (half-angle $30^\circ$, shifted by the pointing error); a pair conflicts if either direction interferes. Weights are $w_e\in\{1,2,3\}$, demand $n_e\in\{1,\dots,4\}$ slots, slot length $\tau=1$ s, transmit and receive energy $10$ J and $1$ J per slot, and node energy budgets $B_u\sim U(40,100)$ J. We use $H=10$ slots, $S=50$ training scenarios, robust threshold $\theta=0.2$, and $\alpha=0.9$. A separate set of $100$ \emph{test} scenarios with the same distribution is used only to re-evaluate final schedules. Table~\ref{tab:inst} describes the three instances.
+
+\begin{table}[!t]
+\caption{Experimental instances and the greedy baseline fitness.}
+\label{tab:inst}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Instance & Nodes & Links $|E|$ & Robust pairs & Total demand slots & Greedy $F$ (train) & Greedy $F$ (test) \\
+\midrule
+Small & 20 & 44 & 51 & 103 & 0.41548 & 0.41518 \\
+Medium & 30 & 82 & 93 & 203 & 0.45979 & 0.43243 \\
+Large & 40 & 152 & 738 & 398 & 0.42523 & 0.41596 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Protocol and Baseline}
+The SA/ILS/GA baseline cohort has 30 independent runs per method and instance: SA uses seeds $1000+r$, ILS $2000+r$, and GA $3000+r$, for $r=0,\ldots,29$. All use the same instance, training scenarios, test scenarios, and scalar objective. The limit is 20,000 search-counter units per run. For SA and ILS, a unit is a neighborhood iteration, including unsuccessful proposal batches; initialization, some restart-state evaluations, and verification are outside that counter. For GA, a unit is an evaluated candidate, including the 40 initial individuals and all offspring, even unchanged clones. Thus the comparison controls nominal search effort, not an exact common number of objective calls or a common runtime.
+
+A deterministic throughput-ordered greedy reference inserts links in decreasing $w_e\bar r_e$ order into the earliest feasible slots. It does not optimize marginal scalar fitness. The empty schedule ($F=0.4$) is also reported as a reference, since every greedy score is worse than that value. Improvements over this greedy reference alone are weak evidence of optimization quality.
+
+All final schedules were checked independently for feasibility and their training and test scores recomputed from the full model. SA/ILS rerun scores matched their archived values exactly. Additional candidate-level tests checked crossover, selection, incremental objective updates, and nonincreasing best-so-far logs. The SA/ILS/GA cohort contains 270 completed runs with 100 checkpoints per run. Section~\ref{sec:aco_results} adds 90 ACO runs under the same scenario sets and nominal counter limit.
+
+\subsection{Statistical Methodology}
+Descriptive statistics over the 30 independent runs are the mean, standard deviation, median, interquartile range (IQR), best, and worst. Two algorithms are compared with the two-sided Mann--Whitney $U$ test \cite{mann1947}, without assuming normality, at significance level $0.05$. Holm correction \cite{holm1979} is applied across the three instances separately for training and test comparisons. The null hypothesis is that the two algorithms produce the same final-fitness distribution on the instance. We also report Vargha--Delaney $A_{12}$ \cite{vargha2000}, oriented so that larger values favor ILS: $A_{12}=P(F_{ILS}<F_{SA})+\tfrac12P(F_{ILS}=F_{SA})$. It includes half credit for ties; $0.5$ indicates no probability-of-superiority advantage. For the three-algorithm comparison (SA, ILS, GA) of Section~\ref{sec:cmp3}, Kruskal--Wallis omnibus tests \cite{kruskal1952} and pairwise Mann--Whitney tests are reported; Holm correction covers all nine pairwise comparisons across the three instances, separately for training and test data.
+%=====================================================================
+\section{Results and Analysis of SA and ILS}
+\label{sec:results}
+%=====================================================================
+\subsection{Descriptive Statistics}
+\begin{table}[!t]\caption{Final training fitness: fresh reruns, 30 runs per row.}\label{tab:ga_train}
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{\input{ga_desc_train.tex}}
+\end{table}
+
+\begin{table}[!t]\caption{Final unseen-test fitness: 30 runs per row.}\label{tab:ga_test}
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{\input{ga_desc_test.tex}}
+\end{table}
+
+\begin{table}[!ht]\caption{Training objective means, mean schedule size, and feasible final schedules (30 runs per row).}\label{tab:ga_obj}
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{\input{ga_objectives.tex}}
+\end{table}
+
+Table~\ref{tab:ga_train} gives the statistics of the final fitness $F$ (lower is better) over 30 runs on the training scenarios, and Table~\ref{tab:ga_test} the same for the unseen test scenarios. Both algorithms obtain lower fitness than the throughput-ordered greedy baseline in Table~\ref{tab:inst}: the mean training fitness is lower by 17.8\% (small), 20.2\% (medium), and 14.8\% (SA) or 14.7\% (ILS) (large). All 180 returned schedules passed the independent feasibility check. The empty schedule has $F=0.4$ on every instance, so the greedy baseline is itself worse than delivering nothing; relative to the empty schedule, the mean SA fitness is lower by 14.6\% (small), 8.3\% (medium), and 9.4\% (large).
+
+
+
+
+
+On training scenarios, the spread between baseline runs is small. Their sample standard deviation is at most $0.00051$, and on the medium instance the 30 SA runs end in only two distinct fitness values (IQR $=0$), which suggests that the search reaches the same few strong solutions repeatedly. On the small instance both algorithms find the same best value ($0.34123$), and the ILS median equals this best value. On the large instance SA has the better mean ($0.36241$ versus $0.36273$) and the better best run ($0.36196$ versus $0.36207$). Table~\ref{tab:ga_obj} breaks the mean fitness into its objectives. SA and ILS deliver similar profiles: the schedules deliver about $47\%$, $30\%$, and $26\%$ of the weighted demand ($1-\tilde f_1$) on the three instances, energy use is $0.39$, $0.22$, and $0.20$ of the full-demand energy, and the normalized tail loss is small ($0.03$--$0.07$).
+
+
+
+
+
+
+
+\subsection{Statistical Comparison}
+Table~\ref{tab:stats} gives the rank-test results. Final fitness has many ties on the small and medium instances; effect sizes are therefore interpreted with the half-tie convention stated above. On the training scenarios the Mann--Whitney test finds a statistically significant difference on all three instances after Holm correction, but not in a consistent direction: ILS is better on the small ($A_{12}=0.70$, $p=0.005$) and medium ($A_{12}=0.73$, $p<0.001$) instances, and SA is better on the large instance ($A_{12}=0.18$, i.e., SA has a superiority score of $0.82$, including half credit for ties, $p<0.001$). On the test scenarios the direction changes on the small instance (SA better, $A_{12}=0.24$), ILS is better on the medium instance ($A_{12}=0.81$), and the large instance shows no significant difference ($p_{\text{Holm}}=0.059$).
+
+\begin{table}[!t]
+\caption{Mann--Whitney $U$ results (ILS vs.\ SA; larger $A_{12}$ favors ILS, with half credit for ties).}
+\label{tab:stats}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Data & Instance & $U$ & $p$ & $p_{\text{Holm}}$ & $A_{12}$ \\
+\midrule
+Train & Small & 273 & 0.005 & 0.005 & 0.70 \\
+ & Medium & 240 & $<0.001$ & $<0.001$ & 0.73 \\
+ & Large & 735 & $<0.001$ & $<0.001$ & 0.18 \\
+\midrule
+Test & Small & 683 & $<0.001$ & $<0.001$ & 0.24 \\
+ & Medium & 174 & $<0.001$ & $<0.001$ & 0.81 \\
+ & Large & 578 & 0.059 & 0.059 & 0.36 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Practical Significance and Convergence}
+The significant $p$-values must be read together with the size of the differences. The mean difference between ILS and SA is $-0.00017$ ($-0.05\%$), $-0.00004$ ($-0.01\%$), and $+0.00032$ ($+0.09\%$) on the three instances. These are much smaller than the difference between training and test fitness of the same schedules (SA: $+0.0037$, $-0.0033$, and $-0.0013$ on the three instances) and than the improvement over the greedy baseline (0.06--0.09). With only a few distinct values and a very small variance, the rank test detects even a minute but consistent shift, and $A_{12}$ measures how often one algorithm is ahead, not by how much. The observed final-fitness differences are small under this setup, with no consistent winner. This is not a formal demonstration of statistical equivalence.
+
+The algorithms differ in how fast they get there (Fig.~\ref{fig:ga_conv}). The mean best-so-far fitness of ILS is within $0.001$ of its final value after about $2400$, $1600$, and $3200$ neighborhood iterations on the three instances, against about $6800$, $10000$, and $13200$ for SA. After $2000$ neighborhood iterations the mean fitness is $0.3428$ (ILS) versus $0.3553$ (SA) on the small instance, $0.3674$ versus $0.3905$ on the medium instance, and $0.3653$ versus $0.3983$ on the large instance. A likely contributor is the temperature schedule: ILS begins its first cycle at a low temperature and so descends quickly, whereas SA spends the first part of its budget at a high temperature accepting many worsening moves. The final-fitness gap is much smaller at the full budget. A low-temperature SA baseline is needed to separate the effect of the temperature schedule from the effect of ILS perturbations and restarts.
+
+\subsection{Discussion}
+\emph{Baseline and delivered-demand limitation.} The empty schedule has $\tilde f_1=1$, $\tilde f_2=\tilde f_3=0$, and hence $F=0.4$. Every greedy fitness in Table~\ref{tab:inst} is above this value, so the throughput-ordered greedy baseline is poorly aligned with the scalar fitness. SA and ILS both improve on the empty schedule, but an objective-aware greedy baseline that inserts only assignments with beneficial marginal fitness is needed for a stronger comparison. Low outage loss also excludes unscheduled demand; a throughput-oriented reference and weight-sensitivity study would clarify whether low delivered demand reflects capacity limits or the selected trade-off.
+
+\emph{Why no clear gain from ILS?} The five-cycle ILS configuration did not consistently improve the best recorded solutions relative to the long SA run. On the large instance, where the schedule has about $78$ assignments among $1520$ possible link-slot pairs, a plausible explanation is that the long high-temperature phase of SA explores more broadly than four short low-temperature cycles that start from a kicked solution; we did not test this explanation. The fitness values cluster in very few levels on the small and medium instances, so the remaining differences are of the order of a single assignment change.
+
+\section{GA Results and Comparison with SA and ILS}
+\label{sec:ga_exp}\label{sec:cmp3}
+\subsection{Descriptive Statistics}
+Tables~\ref{tab:ga_train} and~\ref{tab:ga_test} give mean, sample standard deviation ($n-1$ denominator), median, IQR (75th minus 25th percentile, linear interpolation), minimum, and maximum over 30 runs. Lower fitness is better; SD and IQR describe run-to-run variability rather than solution quality by themselves. Training fitness selects the returned schedule; test fitness re-evaluates that same schedule on the independent scenario set.
+
+
+
+
+The GA mean training fitness is 0.34234, 0.36690, and 0.36348 for the small, medium, and large instances. Relative to SA, the mean increases are 0.00063 (0.184\%), 0.00002 (0.006\%), and 0.00107 (0.294\%). Relative to ILS they are 0.00080 (0.235\%), 0.00007 (0.018\%), and 0.00075 (0.206\%). Thus this GA does not improve average training fitness. It reaches the shared best-known training value on small and medium instances, but less reliably, and has larger sample SD than either baseline on all three instances. Its mean fitness remains below the empty-schedule value 0.4, by about 14.41\%, 8.27\%, and 9.13\%.
+
+On unseen scenarios, GA means are 0.34612, 0.36358, and 0.36196. The medium-instance GA mean is marginally lower than SA's 0.36363, although its variability is larger; ILS has the lowest mean there. Training and test rankings need not agree because the schedule is optimized on a finite scenario sample.
+
+\subsection{Statistical Comparison}
+We use two-sided Mann--Whitney tests with asymptotic tie correction and continuity correction, followed by Holm correction over all nine pairwise tests (three algorithm pairs times three instances) separately for training and test data. The SA/ILS-only tests use the three-instance family defined in Section~\ref{sec:setup}; their adjusted $p$-values therefore need not equal the nine-comparison values. Kruskal--Wallis omnibus results and all three algorithm pairs are also saved with the experiment outputs.
+
+Table~\ref{tab:ga_stats} focuses on the six GA-to-baseline comparisons per split. Here $\Delta=\overline F_{GA}-\overline F_{baseline}$, so a positive value favors the baseline. The effect-size orientation is $A_{12}=P(F_{GA}<F_{baseline})+\tfrac12P(F_{GA}=F_{baseline})$, so a value below 0.5 favors the baseline. Exact floating-point ties receive half credit; near-ties are not deliberately rounded before testing. Tests concern variation across optimizer seeds on each fixed topology, not performance over a population of networks.
+
+\begin{table}[!t]\caption{GA versus each previous method. $p_H$: Holm-adjusted $p$; $A_{12}$ favors GA when above 0.5.}\label{tab:ga_stats}
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{ga_stats.tex}}
+\end{table}
+
+After the broader Holm correction, GA has significantly worse training distributions than both baselines on the small and large instances. On medium training data, neither GA comparison meets 0.05 ($p_H=0.661$ against SA and 0.056 against ILS). On unseen data, GA is significantly worse than SA on small and large instances, and worse than ILS on large ($p_H=0.030$); the other GA comparisons are not significant. In particular, the small mean advantage over SA on the medium test set is not evidence of superiority. The absolute differences are small (at most about $0.0011$ in these mean training comparisons), so statistical significance should be read alongside the reported differences and objective profiles.
+
+\subsection{Best-So-Far and Generation Plots}
+Figure~\ref{fig:ga_conv} plots mean best-so-far fitness against the algorithm-specific search counter; shading shows one sample standard deviation across runs, not a confidence interval. Figure~\ref{fig:ga_gen} distinguishes the best, mean, and worst of each GA population from the best offspring of that generation. Elitism makes population best equal global best-so-far, so these two curves coincide by design; offspring-only best can worsen between generations. Population mean and worst need not decrease monotonically. The generation axes are linear and include initialization. The lower panels show the mean nonnegative gap between best offspring and best population fitness, making small differences visible when the two absolute curves overlap.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=.98\textwidth]{aco_four_convergence.pdf}
+\caption{Four-method best-so-far comparison under the algorithm-specific search-counter definitions. Mean $\pm$ one sample standard deviation, 30 runs. Lower is better.}\label{fig:ga_conv}
+\end{figure*}
+\begin{figure*}[!t]\centering
+\includegraphics[width=.98\textwidth]{ga_generations.pdf}
+\caption{GA generation statistics averaged over 30 runs. Top: population best, mean, and worst. Bottom: mean best-offspring minus population-best fitness; zero means that the best child matches or improves the previous elite. Initialization appears only in the top row. Full-size populations only.}\label{fig:ga_gen}
+\end{figure*}
+\begin{figure*}[!t]\centering
+\includegraphics[width=.98\textwidth]{aco_four_boxplots.pdf}
+\caption{Four-method final fitness distributions on training and unseen scenarios. Boxes show quartiles and median; whiskers extend to 1.5 IQR, with more distant points shown separately.}\label{fig:ga_box}
+\end{figure*}
+\begin{figure*}[!t]\centering
+\includegraphics[width=.98\textwidth]{ga_diversity.pdf}
+\caption{Mean pairwise normalized chromosome Hamming distance, with one sample standard deviation over runs. This is a diversity diagnostic, not a measured percentage of exploration or exploitation.}\label{fig:ga_div}
+\end{figure*}
+
+\subsection{Objective Profiles, Diversity, and Interpretation}
+Table~\ref{tab:ga_obj} reports normalized objective means and schedule sizes. Wall-clock measurements were collected under eight concurrent workers and are retained in the raw records. They are omitted from the comparison tables because historical and rerun timings used different execution conditions, and a controlled isolated-runtime benchmark with complete hardware metadata was not recorded. No runtime superiority is inferred.
+
+
+For a population of $P$ chromosomes, Fig.~\ref{fig:ga_div} uses
+\begin{equation}
+ d=\frac{2}{P(P-1)|E|H}\sum_{i<j}\sum_{e,t}|x^{(i)}_{e,t}-x^{(j)}_{e,t}|.
+\end{equation}
+A small distance can indicate similar encodings, but the schedules are sparse and permutations of equivalent slots can change this distance without changing fitness. It therefore does not prove premature convergence. Hamming distance is reported only as an encoding-diversity diagnostic; it is not a direct measurement of exploration or exploitation.
+
+A plausible reason for limited GA gains is that whole-slot recombination disrupts cross-slot demand and energy allocations and the deletion-only repair does not refill beneficial assignments. Tournament selection and two elites preserve strong chromosomes, but do not guarantee a globally optimal result. These are explanations to test with ablations, not established causal conclusions. The present experiment establishes the performance of this specific GA configuration only.
+
+\subsection{Scope and Reproducibility}
+The findings concern three fixed synthetic topologies, one scenario distribution, one weight vector, and one GA configuration. Thirty independent optimizer seeds per topology quantify search variability but do not constitute thirty independent network instances. SA and ILS received development tuning while GA did not; therefore the results do not rank algorithm families under equal tuning effort. No exact optimum is known, and non-significant tests do not establish equivalence. The weak throughput-ordered greedy baseline and the absence of a strict common objective-call or time budget further limit comparative claims.
+
+The source package provides the simulator, algorithms, rerun driver, saved final schedules and generation histories, analysis scripts, numerical tables, and LaTeX source. The full MO-SCAR-LNS implementation, online stability constraint, and Pareto-archive evaluation remain future work.
+
+\section{ACO Results and Comparison with Earlier Methods}
+\label{sec:aco_results}
+\subsection{Final Protocol and Verification}
+The development-selected ACO configuration was run 30 times on each original network (20, 30, and 40 nodes; seeds 120, 130, and 140). Optimizer seeds are $4000+r$, $r=0,\ldots,29$, and every run uses the original 50 training and 100 independent test scenarios and a limit of 20,000 completed ants. The three earlier algorithms contribute their 270 archived runs; their final schedules and scores were rechecked, rather than rerunning or retuning those optimizers for this assignment. Together the report contains 360 final-instance runs, plus 50 separate ACO development runs.
+
+All 90 final ACO schedules passed the independent constraint check and full training/test objective recomputation. Additional candidate-level tests verified feasibility and agreement of the sparse batch evaluator with the original dense evaluator on 600 constructed schedules across the three instances. The isolated heuristic was independently checked against actual singleton schedules for every link. All 50 development schedules were feasible, and no development test score was used for selection. The sample mean, sample SD, median, IQR, minimum, and maximum below are calculated from unrounded final scores; IQR uses linear interpolation.
+
+ACO and GA count completed evaluated candidates, whereas SA and ILS retain the neighborhood-iteration counters described in Section~\ref{sec:setup}. Constructing a whole ant can require many component decisions; it is not computationally equivalent to a single local move. Hence the equal nominal limit supports a counter-based comparison only. Runtime superiority and online-deadline compliance are not inferred. The tuning effort also differs across methods: ACO has 50 development trials, SA and ILS have their earlier development searches, and GA has one fixed configuration.
+
+\subsection{Parameter Study}
+Table~\ref{tab:aco_pilot} and Fig.~\ref{fig:aco_params} summarize the development experiment. 7 settings reached the same best development mean (0.367860) with zero sample SD. The deterministic tie-break selected P1 (10 ants); this is not evidence that its colony size is superior. Setting $\beta=0$ had mean fitness 0.383513, indicating poorer final quality without the singleton heuristic in this development test. The selected final parameters are $(m,\alpha_p,\beta,\rho)=(10,1.0,2.0,0.1)$. Other fixed settings are $\phi_0=\psi_0=1$, trail bounds $[0.05,5]$, $Q=1$, and global-best reinforcement every fifth iteration. One-factor-at-a-time variation does not measure interactions, and five seeds on one development topology do not establish general parameter robustness.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=.98\textwidth]{aco_parameter_study.pdf}
+\caption{ACO development parameter study: final-fitness means and one sample SD over five seeds per level, with other parameters held at the base setting. Panel scales differ to show local variation; this is a descriptive sensitivity study.}\label{fig:aco_params}
+\end{figure*}
+
+\subsection{Descriptive Performance and Objective Profiles}
+\begin{table}[!t]\caption{Final ACO fitness over 30 independent seeds per instance. Lower fitness is better.}\label{tab:aco_desc}
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{\input{aco_descriptive.tex}}
+\end{table}
+
+\begin{table}[!t]\caption{ACO training objective means, schedule sizes, and feasible final runs.}\label{tab:aco_obj}
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{\input{aco_objectives.tex}}
+\end{table}
+
+Training ACO means are $0.34161$, $0.36681$, $0.36392$ on small, medium, and large instances, respectively; sample SDs are $0.00026$, $0.00002$, $0.00030$.
+
+Unseen-test ACO means are $0.34558$, $0.36303$, $0.36323$ on small, medium, and large instances, respectively; sample SDs are $0.00052$, $0.00048$, $0.00085$.
+
+The ACO-minus-baseline mean training differences are Small: SA $-0.00010$, ILS $+0.00007$, GA $-0.00073$; Medium: SA $-0.00007$, ILS $-0.00003$, GA $-0.00010$; Large: SA $+0.00151$, ILS $+0.00119$, GA $+0.00044$. Negative differences favor ACO; their magnitudes should be read alongside the sample spreads. The objective profiles in Table~\ref{tab:aco_obj} distinguish service, energy, and outage-risk contributions; a lower total fitness is one selected trade-off, not dominance on every objective. Low tail loss does not count unscheduled demand as an outage. Figures and machine-readable tables include all four methods, and the earlier SA/ILS/GA descriptive tables remain the reference for those archived results.
+
+\subsection{Statistical Comparison with SA, ILS, and GA}
+For the four-method analysis, two-sided asymptotic Mann--Whitney tests are applied to all six algorithm pairs on each of the three instances, followed by Holm correction over all 18 tests, separately for training and test data. This broader correction family differs from the earlier SA/ILS-only and three-method families, whose results remain reported in their respective sections. Kruskal--Wallis four-group results and all pairwise results are provided with the numerical outputs.
+
+For this new analysis only, scores are rounded to 12 decimal places before rank testing and tie counting, to avoid interpreting sub-$10^{-12}$ numerical differences as distinct performance. Descriptive statistics and mean differences retain full precision. An exact-score sensitivity analysis is also saved. The ACO-oriented effect size is
+\begin{equation}
+ A_{ACO,B}=P(F_{ACO}<F_B)+\tfrac12P(F_{ACO}=F_B).
+\end{equation}
+Values above $0.5$ favor ACO; $\Delta=\overline F_{ACO}-\overline F_B$ is negative when ACO has lower mean fitness. Table~\ref{tab:aco_cmp} focuses on the nine ACO-to-baseline comparisons per data split. These are seed-level tests within fixed networks, not tests over an independent population of network topologies.
+
+\begin{table}[!t]\caption{ACO against the three previous methods: Holm family of 18 tests per split. $A_{ACO}>0.5$ favors ACO; negative $\Delta$ favors its mean fitness.}\label{tab:aco_cmp}
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{\input{aco_comparison.tex}}
+\end{table}
+
+On training scenarios, the significant ACO comparisons after correction are small: ILS (baseline favored), GA (ACO favored); medium: SA (ACO favored), ILS (ACO favored), GA (ACO favored); large: SA (baseline favored), ILS (baseline favored), GA (baseline favored). Direction here follows the reported probability-of-superiority convention, not a claim of distributional dominance.
+
+On unseen test scenarios, the significant ACO comparisons after correction are small: no ACO comparison significant; medium: SA (ACO favored); large: SA (baseline favored), ILS (baseline favored), GA (baseline favored). Direction here follows the reported probability-of-superiority convention, not a claim of distributional dominance.
+
+Rounding changed the $0.05$ significance classification in 0 of the 36 pairwise train/test tests relative to the exact-score sensitivity analysis. Both versions are included in the source outputs. Non-significant comparisons do not establish equivalence.
+
+\subsection{Best-So-Far, Iteration-Best, and Distribution Plots}
+Figure~\ref{fig:ga_conv} compares mean best-so-far fitness against the nominal search counter, with one sample SD across the 30 runs. Figure~\ref{fig:aco_iterations} reports colony-best, mean, worst, and global best-so-far against ACO iteration. A colony is a new set of ants; its best value can worsen even when the retained global best does not. The number of ants per iteration is fixed by the selected setting, so the iteration count and candidate counter are related exactly in these final runs.
+
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=.98\textwidth]{aco_iteration_curves.pdf}
+\caption{ACO iteration statistics averaged over 30 runs. Top: colony best, mean, worst, and retained global best. Bottom: normalized count-pheromone entropy, with one sample SD.}\label{fig:aco_iterations}
+\end{figure*}
+
+
+The mean ACO best-so-far is within $0.001$ of its own final mean by counters $1600$, $200$, $1600$ for the small, medium, and large instances, respectively. This is an early-progress summary on the logged 200-candidate grid, not a certified solution-gap or wall-clock comparison. For diagnostic purposes, the lower panels normalize the count trails for each link, $p_{e,k}=\phi_{e,k}/\sum_{j=0}^{n_e}\phi_{e,j}$, and report
+\begin{equation}
+ \bar h=-\frac{1}{|E|}\sum_e
+ \frac{\sum_{k=0}^{n_e}p_{e,k}\log p_{e,k}}{\log(n_e+1)}.
+\end{equation}
+Values near one mean nearly uniform count trails; lower values indicate concentration. This is not the actual transition entropy, because the heuristic and changing feasible count set also influence choices. It is neither an exploration percentage nor evidence of global optimality.
+
+\subsection{Interpretation and Limitations}
+ACO combines a per-link service-count decision with slot allocation, allowing pheromone to learn both omission and activation patterns. The singleton heuristic supplies a useful training-based preference before pheromone feedback accumulates, but ignores context-dependent interference. Strong early reinforcement can preserve a useful pattern or concentrate on a suboptimal one; the parameter study and curves describe this implementation rather than proving either mechanism causally.
+
+The problem model, objective weights, and three final topologies are unchanged. The new study does not isolate pheromone feedback from the heuristic with a no-pheromone ablation, does not include an exact optimum, and does not equalize tuning effort or runtime across methods. No conclusion about broad algorithm-family superiority follows. Tabu search has not been implemented in these assignments, so the requested comparison uses the available SA, ILS, and GA achievements. The full proposed multiobjective online scheduler remains future work.
+
+\FloatBarrier
+\section{Conclusion}
+This consolidated study evaluates SA, ILS, GA, and constructive ACO on the same scalarized scenario-based UOWSN scheduling problem. The previous 270 final-instance records are preserved, and the ACO assignment adds 50 development runs and 90 final-instance runs. Every one of the 360 final schedules passed independent feasibility and objective checks.
+
+ACO obtains mean training fitness $0.34161$, $0.36681$, $0.36392$ on the three instances. The four-method tables and corrected tests show where each tested configuration has lower fitness and where the differences remain inconclusive. The development study supports the value of the tested heuristic on its single development topology, while tied settings do not establish a best parameter choice.
+
+The experiments compare specific configurations under nominal search counters, with unequal tuning effort and no controlled equal-time budget. Three fixed synthetic networks, one weight vector, and the absence of exact optima limit generalization. Additional topologies, equalized tuning and computation budgets, a no-pheromone ablation, and stronger objective-aware baselines are needed before broad claims. Tabu search and the proposed full multiobjective online MO-SCAR-LNS scheduler remain future work.
+
+\begin{thebibliography}{99}
+
+\bibitem{saeed2019survey}
+N.~Saeed, A.~Celik, T.~Y. Al-Naffouri, and M.-S. Alouini, ``Underwater optical wireless communications, networking, and localization: A survey,'' \emph{Ad Hoc Netw.}, vol.~94, Art. no. 101935, 2019.
+
+\bibitem{base2025}
+Y.~Chi, C.~Lin, H.~Dai, Y.~Tian, X.~Fan, and Z.~Luo, ``Energy-aware adaptive topology control for UOWSNs,'' \emph{IEEE Trans. Mobile Comput.}, vol.~25, no.~9, pp. 15061--15078, Sep. 2026. doi: \url{10.1109/TMC.2026.3693790}.
+
+\bibitem{karp1972}
+R.~M. Karp, ``Reducibility among combinatorial problems,'' in \emph{Complexity of Computer Computations}, R.~E. Miller and J.~W. Thatcher, Eds. New York, NY, USA: Plenum, 1972, pp. 85--103.
+
+\bibitem{mls_uown}
+Z.~Fan, L.~Wang, B.~Lu, Y.~Yu, C.~Lin, Z.~Luo, Z.~Qin, and M.~Zhu, ``A link scheduling algorithm for underwater optical wireless networks,'' in \emph{Proc. IFIP Networking Conf.}, 2020, pp. 827--832.
+
+\bibitem{ropke2006alns}
+S.~Ropke and D.~Pisinger, ``An adaptive large neighborhood search heuristic for the pickup and delivery problem with time windows,'' \emph{Transp. Sci.}, vol.~40, no.~4, pp. 455--472, Nov. 2006.
+
+\bibitem{jaszkiewicz2002mogls}
+A.~Jaszkiewicz, ``Genetic local search for multi-objective combinatorial optimization,'' \emph{Eur. J. Oper. Res.}, vol.~137, no.~1, pp. 50--71, Feb. 2002.
+
+\bibitem{rockafellar2000cvar}
+R.~T. Rockafellar and S.~Uryasev, ``Optimization of conditional value-at-risk,'' \emph{J. Risk}, vol.~2, no.~3, pp. 21--41, 2000. doi: \url{10.21314/JOR.2000.038}.
+
+\bibitem{deb2002nsga2}
+K.~Deb, A.~Pratap, S.~Agarwal, and T.~Meyarivan, ``A fast and elitist multiobjective genetic algorithm: NSGA-II,'' \emph{IEEE Trans. Evol. Comput.}, vol.~6, no.~2, pp. 182--197, Apr. 2002. doi: \url{10.1109/4235.996017}.
+
+\bibitem{zitzler2001spea2}
+E.~Zitzler, M.~Laumanns, and L.~Thiele, ``SPEA2: Improving the strength Pareto evolutionary algorithm,'' Comput. Eng. Netw. Lab. (TIK), ETH Zurich, Zurich, Switzerland, TIK-Rep. 103, 2001.
+
+\bibitem{zhang2007moead}
+Q.~Zhang and H.~Li, ``MOEA/D: A multiobjective evolutionary algorithm based on decomposition,'' \emph{IEEE Trans. Evol. Comput.}, vol.~11, no.~6, pp. 712--731, Dec. 2007. doi: \url{10.1109/TEVC.2007.892759}.
+
+\bibitem{kirkpatrick1983}
+S.~Kirkpatrick, C.~D. Gelatt, Jr., and M.~P. Vecchi, ``Optimization by simulated annealing,'' \emph{Science}, vol.~220, no.~4598, pp. 671--680, 1983.
+
+\bibitem{lourenco2003}
+H.~R. Louren{\c{c}}o, O.~C. Martin, and T.~St{\"u}tzle, ``Iterated local search,'' in \emph{Handbook of Metaheuristics}, F.~Glover and G.~A. Kochenberger, Eds. Boston, MA, USA: Kluwer, 2003, pp. 320--353. doi: \url{10.1007/0-306-48056-5_11}.
+
+\bibitem{mann1947}
+H.~B. Mann and D.~R. Whitney, ``On a test of whether one of two random variables is stochastically larger than the other,'' \emph{Ann. Math. Stat.}, vol.~18, no.~1, pp. 50--60, 1947. doi: \url{10.1214/aoms/1177730491}.
+
+\bibitem{holm1979}
+S.~Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Stat.}, vol.~6, no.~2, pp. 65--70, 1979.
+
+\bibitem{vargha2000}
+A.~Vargha and H.~D. Delaney, ``A critique and improvement of the CL common language effect size statistics of McGraw and Wong,'' \emph{J. Educ. Behav. Stat.}, vol.~25, no.~2, pp. 101--132, 2000. doi: \url{10.3102/10769986025002101}.
+
+\bibitem{holland1975}
+J.~H. Holland, \emph{Adaptation in Natural and Artificial Systems}. Ann Arbor, MI, USA: Univ. Michigan Press, 1975.
+
+\bibitem{goldberg1989}
+D.~E. Goldberg, \emph{Genetic Algorithms in Search, Optimization and Machine Learning}. Reading, MA, USA: Addison-Wesley, 1989.
+
+\bibitem{goldberg1991selection}
+D.~E. Goldberg and K.~Deb, ``A comparative analysis of selection schemes used in genetic algorithms,'' in \emph{Foundations of Genetic Algorithms}, G.~J.~E. Rawlins, Ed. San Mateo, CA, USA: Morgan Kaufmann, 1991, pp. 69--93.
+
+\bibitem{kruskal1952}
+W.~H. Kruskal and W.~A. Wallis, ``Use of ranks in one-criterion variance analysis,'' \emph{J. Amer. Statist. Assoc.}, vol.~47, no.~260, pp. 583--621, 1952.
+
+\bibitem{glover1993guide}
+F.~Glover, E.~Taillard, and D.~de Werra, ``A user's guide to tabu search,'' \emph{Ann. Oper. Res.}, vol.~41, pp.~3--28, 1993.
+
+\bibitem{dorigo1996ant}
+M.~Dorigo, V.~Maniezzo, and A.~Colorni, ``Ant system: Optimization by a colony of cooperating agents,'' \emph{IEEE Trans. Syst., Man, Cybern. B}, vol.~26, no.~1, pp.~29--41, 1996. doi: \url{10.1109/3477.484436}.
+
+\bibitem{stuetzle2000mmas}
+T.~St{\"u}tzle and H.~H. Hoos, ``MAX--MIN Ant System,'' \emph{Future Gener. Comput. Syst.}, vol.~16, no.~8, pp.~889--914, 2000. doi: \url{10.1016/S0167-739X(00)00043-1}.
+
+\end{thebibliography}
+
+\end{document}

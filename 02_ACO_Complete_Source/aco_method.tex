@@ -1,0 +1,65 @@
+\section{Ant Colony Optimization Design}
+\label{sec:aco_design}
+Ant Colony Optimization (ACO) constructs solutions probabilistically and reinforces useful components through pheromone feedback \cite{dorigo1996ant}. Here a constructive component-based variant is used, with bounded trails and best-ant reinforcement inspired by MAX--MIN Ant System \cite{stuetzle2000mmas}. It is a problem-specific implementation, not a replication of either original algorithm. No SA, local search, crossover, or mutation is embedded in ACO.
+
+\subsection{Fitness Function Design}
+ACO minimizes exactly the scalar fitness in (\ref{eq:F}):
+\begin{equation}
+ F(x)=0.4\tilde f_1(x)+0.3\tilde f_2(x)+0.3\tilde f_3(x).
+\end{equation}
+The terms are normalized expected weighted-throughput shortfall, communication energy, and CVaR outage loss, with the same denominators, $50$ training scenarios, $\alpha=0.9$, and hard constraints as before. The independent $100$-scenario test set is used only after the final schedule is selected. Every fitness-evaluated ant is feasible, so the objective has no penalty term. Lower $F$ is better, and the empty schedule remains a feasible reference with $F=0.4$.
+
+\subsection{Components Used to Form a Solution}
+Each ant starts with an empty $|E|\times H$ schedule and visits all directed links in a fresh random permutation. It selects components from two finite sets:
+\begin{align}
+\mathcal C_{count}&=\{c_{e,k}:e\in E,\ k=0,\ldots,n_e\},\\
+\mathcal C_{slot}&=\{s_{e,t}:e\in E,\ t=1,\ldots,H\}.
+\end{align}
+Component $c_{e,k}$ means scheduling link $e$ in $k$ slots; $c_{e,0}$ explicitly permits no service on that link. Component $s_{e,t}$ activates $e$ in slot $t$. A complete ant has one count choice for every link and exactly $k$ distinct slot components for a link with count $k$. The two component types share the same final matrix representation as SA, ILS, and GA.
+
+At a link visit, let $T_e$ be the currently unblocked slots and let $R_u$ be residual node energy. The feasible count cap is
+\begin{equation}
+ M_e=\min\left(n_e,|T_e|,\left\lfloor R_{tx(e)}/10\right\rfloor,
+ \left\lfloor R_{rx(e)}/1\right\rfloor\right).
+\end{equation}
+The ant chooses $k\in\{0,\ldots,M_e\}$, then samples $k$ distinct slots from $T_e$. Selected slots block node-sharing and robust-conflicting links in those slots, and residual energies decrease by $10k$ J and $k$ J. This construction enforces the demand cap, half-duplex operation, robust conflicts, and node budgets without repair. If no activation is feasible, $k=0$ is forced. Slot permutations remain equivalent under the model; the random link order is not itself learned.
+
+For example, choosing $c_{e_4,2}$ and $s_{e_4,1},s_{e_4,3}$ schedules link $e_4$ twice, in slots 1 and 3. If another link sharing its transmitter is visited later, those two slots are no longer available to that link. Choosing $c_{e,0}$ contributes no transmission but is still a count component that can receive reinforcement.
+
+\subsection{Heuristic and Transition Probabilities}
+Let $x^{(e)}$ activate only link $e$ in one slot. Its isolated improvement over the empty schedule is
+\begin{equation}
+ g_e=F(\mathbf0)-F(x^{(e)}).
+\end{equation}
+This value is computed analytically from training scenarios: its throughput contribution uses $\mathbb E[\min(q_e,\tau r_{\omega,e})]$, its energy is 11 J, and its tail loss uses failed availability. Thus the demand cap is respected even in the heuristic. Define $s=\max(\operatorname{median}_e|g_e|,10^{-12})$ and
+\begin{equation}
+ \eta_{e,k}=\exp\big[\operatorname{clip}(kg_e/s,-6,6)\big].
+\end{equation}
+The heuristic is positive for every count and favors repeated isolated beneficial transmissions. It is a surrogate: it does not account for newly introduced residual interference or all nonlinear demand saturation in a multi-link schedule. Completed ants are always evaluated with the full objective.
+
+Let $\phi_{e,k}$ and $\psi_{e,t}$ denote count and slot pheromones. To distinguish the pheromone exponent from the CVaR level, write it as $\alpha_p$. Feasible count choices have probability
+\begin{equation}
+ p(k\mid e)=\frac{\phi_{e,k}^{\alpha_p}\eta_{e,k}^{\beta}}
+ {\sum_{j=0}^{M_e}\phi_{e,j}^{\alpha_p}\eta_{e,j}^{\beta}}.
+\end{equation}
+Conditional on $k>0$, distinct feasible slots are sampled without replacement with weights $\psi_{e,t}^{\alpha_p}$. There is no separate slot heuristic because physical slot roles are identical in the snapshot model. Count zero is essential: forcing maximal schedules would reproduce the energy/risk weakness of the throughput-ordered greedy baseline.
+
+\subsection{Pheromone Update and Stopping Rule}
+All trails start at 1. After each colony of $m$ completed ants, choose the colony-best ant for reinforcement, except every fifth iteration, when the global best is used. For either trail table $z$, apply
+\begin{equation}
+ z_c\leftarrow\operatorname{clip}\left((1-\rho)z_c+
+ \frac{Q\,\mathbf1[c\in x^d]}{F(x^d)+10^{-12}},\ 0.05,\ 5\right),
+\end{equation}
+where $x^d$ is the chosen deposit ant and $Q=1$. Count components include zero choices; slot components include only active assignments. Lower-cost ants therefore deposit more pheromone. Positive lower bounds preserve nonzero probabilities for feasible choices, but do not guarantee useful exploration within a finite budget. No restart or local pheromone update is used.
+
+Each completed ant counts as one candidate, including duplicate schedules. A final run stops after 20,000 ants and returns the best seen. The colony-best fitness can worsen between iterations because a new colony is constructed from scratch; global best-so-far cannot worsen. Pheromone updates and analytical heuristic initialization are outside the candidate counter. Fitness is evaluated with sparse conflict multiplication equivalent to the original model; this changes evaluation implementation, not the objective or feasibility rules. It does not create a controlled equal-time benchmark against the earlier algorithms.
+
+\subsection{Parameter Settings and Development Selection}
+A separate 30-node development instance (seed 999) was used, with five optimizer seeds $5000+r$ per setting and 6000 completed ants per run. The base was $(m,\alpha_p,\beta,\rho)=(20,1,2,0.1)$. Ten one-factor-at-a-time settings varied colony size over $10,20,40$, pheromone exponent over $0.5,1,2$, heuristic exponent over $0,1,2,4$, and evaporation over $0.05,0.1,0.3$, with the base counted once. Trail bounds, initial trails, $Q$, and the five-iteration global reinforcement interval were fixed. No development test-scenario scores or final-instance scores were used to select parameters.
+
+\begin{table}[!t]\caption{ACO development settings: five runs of 6000 ants. Asterisk marks the selected setting.}\label{tab:aco_pilot}
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{aco_pilot_table.tex}}
+\end{table}
+
+Selection minimizes development mean fitness, then sample SD, then the setting label lexicographically for exact ties. The last rule is deterministic bookkeeping and does not establish that a tied configuration is better. The study measures final fitness under the short development budget; it does not isolate parameter interactions or certify an optimal parameter choice. Final outcomes and the development sensitivity plot are reported in Section~\ref{sec:aco_results}.

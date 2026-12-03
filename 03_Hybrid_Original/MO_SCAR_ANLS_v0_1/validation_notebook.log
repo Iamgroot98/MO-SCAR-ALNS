@@ -1,0 +1,128 @@
+RUN CELL 2
+Python kernel: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python
+Project: /workspace/scratch/e0a7f4341b58/mo_scar_anls
+RUN CELL 4
+test_adaptive_probabilities (test_hybrid.GeometryTests.test_adaptive_probabilities) ... ok
+test_archive_cap_dominance_ties_and_nonloss (test_hybrid.GeometryTests.test_archive_cap_dominance_ties_and_nonloss) ... ok
+test_hypervolume_against_independent_box_union (test_hybrid.GeometryTests.test_hypervolume_against_independent_box_union) ... ok
+test_all_repairs_and_reproducibility (test_hybrid.SearchTests.test_all_repairs_and_reproducibility) ... ok
+test_exact_restricted_optimum_independent_enumeration (test_hybrid.SearchTests.test_exact_restricted_optimum_independent_enumeration) ... ok
+test_invalid_settings (test_hybrid.SearchTests.test_invalid_settings) ... ok
+test_online_zero_change_and_reference_only_api (test_hybrid.SearchTests.test_online_zero_change_and_reference_only_api) ... ok
+test_small_and_awkward_budgets_no_overrun (test_hybrid.SearchTests.test_small_and_awkward_budgets_no_overrun) ... ok
+test_warm_archive_objectives_are_rescored (test_hybrid.SearchTests.test_warm_archive_objectives_are_rescored) ... ok
+test_warm_start_new_conflicts_and_projection_failure (test_hybrid.SearchTests.test_warm_start_new_conflicts_and_projection_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.739s
+
+OK
+
+RUN CELL 6
+Search objective calls: 3000
+Retained archive: 40
+Hypervolume: 0.3637076853176912 -> 0.4221566956214208
+Best observed historical scalar: 0.373009840049083
+Exact restricted repairs: 19
+Elapsed search seconds (contextual): 3.884328320998975
+RUN CELL 8
+    throughput_shortfall    energy  tail_loss  assignments
+0               1.000000  0.000000   0.000000            0
+1               0.526413  0.533981   0.191807           55
+2               0.797160  0.233010   0.080991           24
+3               0.677038  0.368932   0.122093           38
+4               0.985243  0.009709   0.000000            1
+5               0.970485  0.019417   0.000000            2
+6               0.955728  0.029126   0.000000            3
+7               0.940970  0.038835   0.000000            4
+8               0.911750  0.058252   0.002951            6
+9               0.897288  0.067961   0.005903            7
+10              0.863149  0.097087   0.008854           10
+11              0.848687  0.106796   0.011806           11
+12              0.838848  0.116505   0.011806           12
+13              0.886859  0.087379   0.000000            9
+14              0.872397  0.097087   0.002951           10
+15              0.857935  0.106796   0.005903           11
+16              0.843472  0.116505   0.008854           12
+17              0.829010  0.126214   0.011806           13
+18              0.603933  0.456311   0.188856           47
+19              0.589471  0.466019   0.188856           48
+20              0.667991  0.368932   0.140437           38
+21              0.657699  0.378641   0.155194           39
+22              0.648314  0.388350   0.140437           40
+23              0.638023  0.398058   0.155194           41
+24              0.631181  0.407767   0.165032           42
+25              0.772421  0.242718   0.107653           25
+26              0.714277  0.281553   0.107653           29
+27              0.743398  0.252427   0.105685           26
+28              0.728641  0.262136   0.105685           27
+29              0.718349  0.271845   0.118475           28
+30              0.708905  0.281553   0.120443           29
+31              0.700688  0.291262   0.112572           30
+32              0.691243  0.300971   0.114540           31
+33              0.686324  0.310680   0.114540           32
+34              0.926213  0.048544   0.000000            5
+35              0.882826  0.077670   0.008854            8
+36              0.868363  0.087379   0.011806            9
+37              0.825793  0.194175   0.057379           20
+38              0.816386  0.203883   0.072137           21
+39              0.806979  0.213592   0.086894           22
+<IPython.core.display.Image object>
+RUN CELL 10
+DESTROY
+                     weight  probability  uses    reward
+random             0.548600     0.243477  12.0  0.976654
+conflict_related   0.576529     0.254600  11.0  1.614744
+tail_scenario      0.569912     0.251965  14.0  1.489799
+energy_bottleneck  0.564874     0.249958  13.0  1.169164
+REPAIR
+                weight  probability  uses    reward
+greedy        0.564527     0.334674  17.0  2.046863
+regret2       0.553763     0.328928  14.0  1.298124
+exact_subset  0.567754     0.336397  19.0  1.905374
+{'complete': True,
+ 'components': 7,
+ 'feasible_subsets': 72,
+ 'pool': [105, 100, 346, 348, 383, 380, 245],
+ 'weights': [0.40058995460923125, 0.31659738875942356, 0.2828126566313451],
+ 'selected_mask': 87,
+ 'restricted_minimum': 0.3922677357870563,
+ 'iteration': 1,
+ 'evaluations_after': 80}
+Fixed-core active assignments: 0
+RUN CELL 12
+  instance        variant  ...  archive_size_mean  archive_size_sd
+0    small         hybrid  ...          40.000000         0.000000
+1    small  fixed_weights  ...          40.000000         0.000000
+2    small       no_exact  ...          39.333333         1.154701
+3   medium         hybrid  ...          39.666667         0.577350
+4    large         hybrid  ...          39.333333         1.154701
+
+[5 rows x 15 columns]
+<IPython.core.display.Image object>
+<IPython.core.display.Image object>
+<IPython.core.display.Image object>
+<IPython.core.display.Image object>
+MO-SCAR-ANLS v0.1 - INITIAL DEVELOPMENT RESULTS
+
+Each trial uses 5,000 search objective calls. 3 seeds per instance; no formal superiority claim.
+All final archive schedules and scalar monitors were independently verified on training/test scenarios.
+
+small / hybrid: HV 0.349368 -> 0.409521 (final sample SD 0.059674); best fixed-weight monitor mean 0.368335.
+small / fixed_weights: HV 0.349368 -> 0.414434 (final sample SD 0.065940); best fixed-weight monitor mean 0.370093.
+small / no_exact: HV 0.349368 -> 0.409101 (final sample SD 0.064434); best fixed-weight monitor mean 0.368034.
+medium / hybrid: HV 0.305037 -> 0.354290 (final sample SD 0.020649); best fixed-weight monitor mean 0.382132.
+large / hybrid: HV 0.263128 -> 0.291072 (final sample SD 0.015561); best fixed-weight monitor mean 0.385893.
+
+Changed-snapshot demo: 2000 evaluations; 11 assignment changes <= 12; archive 38.
+The snapshot changes channel/interference scenarios while preserving candidate-link identities.
+It is a synthetic per-snapshot API demonstration, not a live deployment or deadline test.
+
+These runs were used for software development. Separate benchmark instances, more seeds, tuning and fair Pareto-method baselines are still required.
+
+RUN CELL 14
+Changed-snapshot search objective calls: 2000
+Assignment changes: 11 <= 12
+Retained archive size: 38
+Finished. See README.md and IMPLEMENTATION_NOTES.md for scope and next research steps.
+PASS: all notebook code cells, including tests and a fresh 3,000-evaluation search, executed successfully.
